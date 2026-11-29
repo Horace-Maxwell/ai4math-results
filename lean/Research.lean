@@ -82,3 +82,4 @@ import Research.TaskV.FEI.Check
 import Research.TaskV.Durer.ExactTests
 import Research.TaskV.Stanley.CheckAnchor
 import Research.TaskV.Stanley.CheckPeel
+import Research.TaskV.FEIReadOnce.CheckSharp

@@ -1,6 +1,6 @@
-# Research papers formalized in Lean 4: graph energy, OEIS congruences, almost independent sets, triameter, Brauer monoids, Reed–Muller weights, integral sun graphs, main eigenvalues, axial algebras, word-representability, distance eigenvalues of cographs, Frobenius forms of axial algebras, cycles of length 0 modulo k in critical graphs, the rank of groups of equivariant permutations, the longest Manhattan paths through boxes, the decomposition lengths of numerical semigroups, antichains of trees in the independence polynomial order, invariant parking with cars of different lengths, medial racks of prime order, the generalized Wilf conjecture for graded semigroups, the covering radius of a lattice simplex, a terrace for the alternating group A7, the largest domination roots of friendship graphs, bars that do not tile a 2 × n rectangle, the Minkowski length of lattice simplices, the covering minima of the standard terminal simplex, the integer group determinants of the Heisenberg group of order 125, the discrete quantitative Helly number for five lattice points, the illumination of convex bodies between a prism and a cube, the Fourier entropy–influence conjecture for two classes of non-flat spectra, edge nets of crossed-roof polyhedra and trees determined by their chromatic symmetric function
+# Research papers formalized in Lean 4: graph energy, OEIS congruences, almost independent sets, triameter, Brauer monoids, Reed–Muller weights, integral sun graphs, main eigenvalues, axial algebras, word-representability, distance eigenvalues of cographs, Frobenius forms of axial algebras, cycles of length 0 modulo k in critical graphs, the rank of groups of equivariant permutations, the longest Manhattan paths through boxes, the decomposition lengths of numerical semigroups, antichains of trees in the independence polynomial order, invariant parking with cars of different lengths, medial racks of prime order, the generalized Wilf conjecture for graded semigroups, the covering radius of a lattice simplex, a terrace for the alternating group A7, the largest domination roots of friendship graphs, bars that do not tile a 2 × n rectangle, the Minkowski length of lattice simplices, the covering minima of the standard terminal simplex, the integer group determinants of the Heisenberg group of order 125, the discrete quantitative Helly number for five lattice points, the illumination of convex bodies between a prism and a cube, the Fourier entropy–influence conjecture for two classes of non-flat spectra, edge nets of crossed-roof polyhedra, trees determined by their chromatic symmetric function and the one-coordinate Fourier entropy drop of read-once formulas
 
-This repository contains thirty-two papers, their Lean 4 formalizations and
+This repository contains thirty-three papers, their Lean 4 formalizations and
 computational certificates. It is archived on Zenodo: all versions
 [10.5281/zenodo.22970254](https://doi.org/10.5281/zenodo.22970254); version 1.0.0
 [10.5281/zenodo.22970255](https://doi.org/10.5281/zenodo.22970255); version 1.1.0
@@ -31,11 +31,12 @@ computational certificates. It is archived on Zenodo: all versions
 [10.5281/zenodo.24370025](https://doi.org/10.5281/zenodo.24370025); version 1.24.0
 [10.5281/zenodo.24399110](https://doi.org/10.5281/zenodo.24399110); version 1.25.0
 [10.5281/zenodo.24445329](https://doi.org/10.5281/zenodo.24445329); version 1.26.0
-[10.5281/zenodo.24470546](https://doi.org/10.5281/zenodo.24470546).
+[10.5281/zenodo.24470546](https://doi.org/10.5281/zenodo.24470546); version 1.27.0
+[10.5281/zenodo.24634361](https://doi.org/10.5281/zenodo.24634361).
 
-> **Verification status (version 1.27.0, 28 November 2026).** No human
-> mathematician has reviewed these papers. All thirty-two papers (Paper 1 in its version 3, Papers 2, 3, 4, 5, 6, 7 and 8 in their
-> versions 2, Papers 10 and 13 in their versions 2, and Papers 9, 11, 12 and 14 to 32) are formalized
+> **Verification status (version 1.28.0, 29 November 2026).** No human
+> mathematician has reviewed these papers. All thirty-three papers (Paper 1 in its version 3, Papers 2, 3, 4, 5, 6, 7 and 8 in their
+> versions 2, Papers 10 and 13 in their versions 2, and Papers 9, 11, 12 and 14 to 33) are formalized
 > in Lean, apart from the parts listed below. Every other mathematical result in them has a Lean
 > proof, checked against independently reviewed and frozen statement files. In
 > Paper 11, Remark 1, which derives its answer from a lemma of Conde, Dratman
@@ -137,7 +138,15 @@ computational certificates. It is archived on Zenodo: all versions
 > its Section 5 (the bounds on the number of core leaves, the constructions
 > of the two families, the small members and the examples showing that the
 > families are incomparable) and the computer checks of the final reviewers
-> are not formalized. For
+> are not formalized. In Paper 33, the frozen statements are Theorems A and B
+> (the strict upper bound `D_i < (π²/2) I_i` for the entropy drop of read-once
+> formulas, in natural logarithms, and its sharpness); Corollary C (the
+> supremum) is a further Lean theorem that was not frozen; the conversion to
+> bits, the reduction of Shmalo's class of formulas (gates of any fan-in,
+> negations at gates) to that of the statements, the consequence for the
+> Fourier entropy and the remarks of its Section 7 (the route of the written
+> proof, repeated variables and the computer checks) are not formalized, and
+> the paper does not prove the Fourier entropy–influence conjecture. For
 > Paper 2 this includes the existence and uniqueness of the normalized series
 > and their first terms. It does not include what the paper says about the OEIS
 > entries and the literature: no Lean statement mentions the OEIS, and the
@@ -213,6 +222,7 @@ computational certificates. It is archived on Zenodo: all versions
 | Paper 30 | A product inequality for Walsh coefficients and two conditional Fourier entropy–influence bounds | partial results on the Fourier entropy–influence conjecture of Friedgut and Kalai, which remains open: an inequality between the Fourier masses and the sizes of the sets of the Fourier support, valid for every Boolean function and obtained from an integer determinant, and from it `H(f) ≤ 4 I(f)/δ` when every nonzero mass is at least `δ/K` (`K` the number of nonzero coefficients), `H(f) ≤ 4M² I(f)` when the nonzero coefficients differ in absolute value by a factor at most `M`, and `H(f) ≤ 4L I(f)` when `p(S) ≤ L p(T)` for all nonempty `S ⊆ T` in the support; the case of equal magnitudes is due to Potapov (arXiv:2609.21563v1); the constants grow without bound, so these results do not approach the conjecture (see below); completely formalized, except the examples and remarks of Section 5 and the identity between the spectral and the flip form of the total influence (not checked with comparator, see below) | `Fei.check_supportEntropy`, `check_lowerMassFEI`, `check_boundedRatioFEI`, `check_comparableMassFEI` (6 checked statements) | [`papers/fei-nonflat-spectra`](papers/fei-nonflat-spectra/note.pdf) |
 | Paper 31 | A Lean-verified strict edge net for crossed polygonal roofs over a parallelogram | new result for a special family, in the setting of Dürer's problem (Problem 9 of The Open Problems Project; after this paper, R. D. Barish posted on 26–27 November 2026 a counterexample with a Lean proof (github.com/RBarish-UTokyo/Durer-Counterexample-Lean4, commit 5f383e1), not yet refereed): an explicit edge unfolding of every crossed-roof solid (vertical projection a parallelogram, a concave roof with ridges parallel to one side, a convex floor with ridges parallel to the other, any numbers of roof and floor facets) that is a strict net, with no boundary contact beyond the hinges; for a rectangular projection a net was known to exist by a theorem of O'Rourke, members with one roof or one floor facet are prismatoids, and the searches found no published edge-unfoldable class containing the oblique members with at least two roof and two floor facets; not progress on Dürer's problem in general (see below); Lean proves the isometry and contact statements of the unfolding maps and an oblique example (Theorems 1 and 2); that the maps give a net (Corollary 1: the facets, the cut tree, the disk and the simple polygon), the reduction to an obtuse or right corner and Section 4 are written arguments (not checked with comparator, see below) | `DurerDV.checkStrictRoofNet`, `checkObliqueExample` | [`papers/durer-crossed-roofs`](papers/durer-crossed-roofs/note.pdf) |
 | Paper 32 | Two sufficient conditions for a tree to be determined by its chromatic symmetric function | partial results on Stanley's tree isomorphism conjecture (Adv. Math. 111 (1995)), which remains open: a finite tree `T` is determined up to isomorphism by its chromatic symmetric function `X_T` among all finite trees if (A) `T` is proper, every leaf of its core has a weight that occurs nowhere else in the core, and any two sets of core vertices with the same total weight contain the same leaves of the core, or if (B) `T` is proper, no core weight is the sum of the weights of two or more other core vertices, and at most one leaf of the core has a weight that occurs elsewhere in the core (the core is the subtree of the non-leaf vertices, and the weight of a core vertex is 1 plus its number of leaf neighbours); internal core weights may repeat, unlike in the conditions of Zeng (arXiv:2608.18179v1) and Awan (arXiv:2609.13464v2); the facts used about `X_T` are known, both classes are thin, every member with at most 29 vertices is already covered by the computation of Heil and Ji, every member of diameter 6 is covered by two public results posted later on 27 November 2026 (a repository of K. Feng with a Lean proof, and pull request 1081 of 1337isnot1337/solved-conjectures; both unrefereed and not checked here), and the reconstruction method of Theorem A was used earlier by Atwell (Zenodo, 12 November 2026) for a different class; the paper gives members of diameter 7 with 41 vertices (family A) and 30 vertices (family B) that satisfy none of the explicit public criteria checked, while other members of diameter 7 are covered by Atwell's criterion (see below); completely formalized, with `X_T` defined through proper colourings, except the examples and estimates of Section 5 (not checked with comparator, see below) | `StanleyContinuation.check_anchorReconstruction`, `check_peelingReconstruction` | [`papers/stanley-chromatic-trees`](papers/stanley-chromatic-trees/note.pdf) |
+| Paper 33 | The one-coordinate Fourier entropy drop of read-once formulas: the supremum is π²/2 | answer to a question of Shmalo (Remark 5.6 of his preprint on Han's Question 3.1, github.com/yspennstate/han-question-read-once-formulas; Zenodo, 2026): for every read-once formula built from constants, literals and binary AND and OR, and every coordinate `i` of positive influence, the drop `D_i(f)` of the Fourier entropy (in natural logarithms) when `x_i` is fixed satisfies `D_i(f) < (π²/2) I_i(f)`, and for every `c < π²/2` some formula and coordinate have `D_i(f) > c I_i(f)`, so the supremum of `D_i/I_i` is `π²/2` and is not attained; Shmalo had proved `D_i < (5 + ln 4) I_i`, introduced the kernel, computed the value `π²/2` of the integral and stated, with a sketch of the argument, that ratios approaching `π²/2` occur; what is added is the strict upper bound, by a direct transfer of Shmalo's proof of a sharp bound for the erasure entropy, and a Lean proof of both halves; the known Fourier entropy–influence constant for read-once formulas is not improved, and the general conjecture remains open (see below); completely formalized, except the conversion to bits, the reduction from Shmalo's class of formulas, the consequence for the entropy and the remarks of Section 7 (not checked with comparator, see below) | `Fei.ReadOnceDrop.check_upper`, `check_lower`, `exact_supremum` | [`papers/fei-read-once-drop`](papers/fei-read-once-drop/note.pdf) |
 | Also | A246056 and A376230: Lean proofs of results that follow from published theorems | formalizations of known results | `HannaA246056.*`, `HannaA376230.*` | see below |
 | Also | Case q = 3 of Roldán's Conjecture 1.3 (order `27p²`) | formalization of a known result | `ICGBridge.roldan_q3` and related | see below |
 
@@ -2264,6 +2274,127 @@ upper bound.* 9 pages.
   the author's Mac (`certificates/stanley-chromatic-trees/lean-package/`); the
   text was written by Claude Code. See the disclosure below for the reviews.
 
+**Paper 33: [`papers/fei-read-once-drop`](papers/fei-read-once-drop/note.pdf).**
+*The one-coordinate Fourier entropy drop of read-once formulas: the supremum is π²/2.* 15 pages.
+
+- For a Boolean function `f : {−1,1}^n → {−1,1}` with Walsh coefficients
+  `f̂(S)`, let `H(f) = −Σ f̂(S)² ln f̂(S)²` be its Fourier entropy in natural
+  logarithms, `I_i(f) = Σ_{S ∋ i} f̂(S)²` the influence of a coordinate `i`,
+  and `D_i(f) = H(f) − (H(f_{i→1}) + H(f_{i→−1}))/2` the drop of the entropy
+  when `x_i` is fixed, averaged over the two values. The Fourier
+  entropy–influence conjecture of Friedgut and Kalai (Proc. Amer. Math. Soc.
+  124 (1996)) asks for an absolute constant `C` with `H(f) ≤ C I(f)`; it is
+  open. For read-once formulas it is known: over gates of bounded arity
+  (O'Donnell and Tan, ICALP 2013), over AND, OR, XOR and NOT gates
+  (Chakraborty, Kulkarni, Lokam and Saurabh, Theoret. Comput. Sci. 654
+  (2016)), and over gates of fan-in two with the constant 6.4573 in bits, by a
+  computer-assisted interval computation (Shmalo,
+  github.com/yspennstate/fei-read-once-two-input), against the lower bound
+  6.4547837 that follows from a construction of Hod (arXiv:1711.00762v1).
+- An inequality `D_i(f) ≤ K I_i(f)` at one coordinate of every nonconstant
+  function of a class closed under restrictions gives `H ≤ K I` on the class,
+  by induction on `n`; González, MacManus and Pereyra (arXiv:2606.00246v2)
+  isolate this inequality and prove it for several classes. Han (Combinatorica
+  45 (2025), Question 3.1) asked whether every Boolean function has a
+  coordinate `k` at which a related sum of products of coefficients is at most
+  a universal constant times `I_k(f)`, which would lead to the conjecture by
+  an inductive argument. Shmalo
+  (github.com/yspennstate/han-question-read-once-formulas, commit d32eef7f, 11
+  November 2026; Zenodo, 10.5281/zenodo.24140172) answered Han's question
+  negatively with read-once formulas (an earlier negative answer, also with
+  read-once formulas, by Y. Zhang is described under prior work) and proved in
+  the same preprint that `D_k(f) < (5 + ln 4) I_k(f)` for every read-once
+  formula over AND, OR and NOT gates of any fan-in and every variable `k` read
+  by it (Theorem 5.1). In Remark 5.6 he notes that this constant is not sharp,
+  computes the integral `∫_0^1 Φ(1, x²) x^(−2) dx = π²/2` of the kernel `Φ` of
+  his Lemma 5.2, describes a family of formulas along which he states that the
+  ratios `D_k/I_k` increase to `π²/2`, with a Riemann-sum argument and the
+  values 4.9250 and 4.93480 in two examples, and writes that he does not know
+  whether `π²/2` is the supremum. The title of his preprint refers to Han's
+  question; the `π²/2` question is Shmalo's own.
+- **Theorem A** (strict upper bound): for every read-once formula built from
+  constants, literals and binary AND and OR, with function `f`, and every
+  coordinate `i` with `I_i(f) > 0`, `D_i(f) < (π²/2) I_i(f)`. **Theorem B**
+  (sharpness): for every real `c < π²/2` some such formula and coordinate have
+  `I_i(f) > 0` and `D_i(f) > c I_i(f)`. **Corollary C:** the supremum of
+  `D_i/I_i` over these formulas and coordinates is `π²/2` (`π²/(2 ln 2) =
+  7.1194…` in bits), and it is not attained. The class gives the same
+  functions and coordinates as Shmalo's (negations at gates can be pushed to
+  the leaves, gates of larger fan-in grouped into binary ones and constant
+  inputs simplified away), so the corollary answers his question in the
+  affirmative.
+- By Shmalo's Lemma 5.2, `D_i` is a sum over the pairs of coefficients
+  `(f̂(S), f̂(S ∪ {i}))` of the kernel `F(u) = (u+1)² ln|u+1| + (u−1)² ln|u−1|
+  − 2u² ln|u|` at the ratio of the pair, weighted by the square of the second
+  coefficient; along the path from the leaf of `x_i` to the output, `D_i/I_i`
+  becomes a sum of values of `F` over the gates, weighted by the probabilities
+  that the lowest block of variables of a sibling input met by the spectral
+  sample is the `j`-th. For Theorem A this sum is read as a staircase in the
+  plane and bounded step by step by a potential: Shmalo's potential from his
+  sharp bound for the erasure entropy
+  (github.com/yspennstate/fei-good-coordinates, Theorem 4.3 and Lemma 4.4),
+  with `F` in place of his kernel; this needs that `F` is increasing and that
+  `t ↦ F(1+2t)` is concave, and a closed form of the finite cutoff of the
+  integral, which increases to `π²/2`. For Theorem B the formulas are Shmalo's
+  alternating construction (sibling ORs and ANDs of `ν` fresh variables, pass
+  probability `1 − 2^(−ν)`), and an estimate on geometric cells gives the
+  lower bound for finite formulas, without a limit of Riemann sums.
+- Scope and earlier results: the main ingredients are in Shmalo's work (the
+  question, the kernel and the expression of `D_i` through it, the path
+  identity, the value `π²/2` of the integral, the statement that ratios
+  approaching `π²/2` occur, with the Riemann-sum argument behind it, and the
+  method, the potential and the construction of his sharp theorem for the
+  erasure entropy); the proof is a direct transfer of his. His published
+  results do not already give Corollary C: with the split `D_i = E_i + J_i`
+  and the bound `J_i ≤ 2 I_i` (in nats) of his one-coordinate note
+  (github.com/yspennstate/fourier-entropy-influence-one-coordinate, Lemmas 2
+  and 3), his bound for the erasure entropy gives only `D_i < (π + 2) I_i`.
+  What is new, as far as the searches found, is the strict upper bound for all
+  read-once formulas, which settles Shmalo's question (his best proved bound
+  was `(5 + ln 4) I_i`), and a complete proof, verified in Lean from the
+  definitions, of both halves, including a proof of the lower half that Shmalo
+  stated. The result is narrow: by the induction above, Theorem A gives `H(f)
+  ≤ (π²/2) I(f)` in nats, that is `H ≤ 7.1194 I` in bits, for read-once AND/OR
+  formulas (not formalized), which is weaker than the constant 6.4573 of
+  Shmalo's paper on two-input gates, so it does not improve the known Fourier
+  entropy–influence constant for read-once formulas; since the supremum is
+  taken over all coordinates, it also does not limit what the inductive method
+  can give when a suitable coordinate is chosen at each step; the general
+  conjecture remains open. Paper 30 contains the project's earlier, unrelated
+  results on the conjecture. The conversion to bits, the reduction from
+  Shmalo's class of formulas, the consequence for `H(f)` and the remarks of
+  Section 7 (the route of the written proof, repeated variables and the
+  computer checks) are not formalized.
+- Lean: `lean/Research/TaskV/FEIReadOnce/` (12 modules, 2,304 lines: the
+  statement file `Challenge.lean`, the file `Semantics.lean` of nine examples
+  compiled with it, the 9 proof modules `WalshPair.lean`,
+  `GateInfluence.lean`, `BlockMass.lean`, `PathDrop.lean`, `KernelShape.lean`,
+  `Staircase.lean`, `CutoffLimit.lean`, `LowerApproximation.lean` and
+  `Realize.lean`, and the check file `CheckSharp.lean`; namespace
+  `Fei.ReadOnceDrop`). `Challenge.lean` imports the statement file
+  `lean/Research/TaskV/FEI/Challenge.lean` of Paper 30 (unchanged, SHA-256
+  `b277a582…53c6`) for the cube, the Walsh coefficients `coeff` and the masses
+  `mass`; it defines `Formula` (constants, literals with a negation flag,
+  binary `conj` and `disj`), `ReadOnce` (disjoint variable sets at every
+  gate), `eval`, `entropyNatLog` (with Mathlib's natural logarithm, for which
+  `log 0 = 0`), `fixCoord` (the restriction, with the remaining coordinates in
+  their order), `influenceAt` and `drop`, and states `StrictUpper` and
+  `SharpFromBelow` (Theorems A and B, for formulas on `n + 1` variables for
+  every `n`). `CheckSharp.lean` proves `check_upper : StrictUpper`,
+  `check_lower : SharpFromBelow` and `exact_supremum` (`π²/2` is the least
+  upper bound of the set of attainable ratios and does not belong to it),
+  which was written after the freeze and is not a frozen statement; it prints
+  the two statements and the axioms. The statement files were written by Codex
+  on 27 November 2026 (01:02–01:04 UTC), compiled without diagnostics
+  (01:04–01:05 UTC), approved by a Claude Code agent that had not written them
+  (review dated 02:24 UTC) and frozen at 02:44:15 UTC; according to the file
+  times every proof file was created after the freeze (the earliest,
+  `WalshPair.lean`, at 02:54:37 UTC). The Lean proofs were completed on 27
+  November 2026. OpenAI Codex wrote the statements and the proofs and checked
+  them in two new empty directories on the author's Mac
+  (`certificates/fei-read-once-drop/lean-package/`); the text was written by
+  Claude Code. See the disclosure below for the reviews.
+
 **Also formalized (known results): OEIS A246056 and A376230.** Both are
 Hanna conjectures listed as open on the OEIS, but their content follows from
 published theorems, so we claim no new mathematics here:
@@ -2508,6 +2639,7 @@ no error of version 2.
 | Paper 30: Theorems 1 to 5 and Corollary 1 (for every `n ≥ 0` and every Boolean function `f`: Theorem 1, the product of the nonzero Fourier coefficients times `2^(2W)` is `2^t` times a nonzero integer; Theorem 2, `H(f) ≤ lg K`, `K lg K ≤ Σ lg(1/p(S))` and `Σ lg(1/p(S)) + 2t ≤ 4W` over the Fourier support; Theorem 3, `δ (H(f) + 2t/K) ≤ 4 I(f)` when `δ > 0` and `δ ≤ K p(S)` on the support; Corollary 1, `H(f) ≤ 4M² I(f)` when the nonzero coefficients differ in absolute value by a factor at most `M`; Theorem 4, the product statement for every upward closed part of the support; Theorem 5, `H(f) ≤ 4L I(f)` when `p(S) ≤ L p(T)` for all nonempty `S ⊆ T` in the support), with the steps of the proof (orthogonality, inversion and Parseval, the finite differences, the triangular determinant, the logarithmic lemma and the two Jensen steps, the layer sums and the majorant) | `Fei.check_signedProduct`, `check_supportEntropy`, `check_lowerMassFEI`, `check_boundedRatioFEI`, `check_upperProduct` and `check_comparableMassFEI` (`lean/Research/TaskV/FEI/Check.lean`), whose types are the frozen statements of `Challenge.lean` (SHA-256 `b277a582…53c6`) and `UpperChallenge.lean` (frozen version SHA-256 `0731c4d4…03ab`; the repository version differs only in its `import` line); there is no `Proof` module: each check theorem composes the proof lemmas in its body (see the certificate) | the 8 modules and Codex's root module built and checked with `leanchecker` by Codex in two new empty directories, with warnings treated as errors (21 November 2026, 05:05–05:11 UTC; 46 commands with exit code 0, identical `.olean` files), again by the final reviewer in a new directory (17:03–17:09 UTC), the 8 repository versions again by Claude Code in two new empty directories on the author's Mac (22 November 2026, 21:36–21:39 UTC), and all 8 in the whole-project rebuild of version 1.26.0 (`certificates/fei-nonflat-spectra/lean-package/`); the axiom lists of the six checks are exactly the three standard axioms; no `decide`, no `native_decide`; a Codex reviewer of the written proof checked all 278 Boolean functions with `n ≤ 3` and 3,460 upper sets (its program is in the certificate archive), the final reviewer tested the six statements exactly on these 278 functions and on 3,998 random functions with `4 ≤ n ≤ 7`, and Claude Code recomputed Theorems 1, 3 and 5 on 1,178 functions, all without finding a violation (the programs of the final reviewer and of Claude Code are not published); not checked with comparator or nanoda (see below). Not formalized: the examples and remarks of Section 5 (the address function, the AND function, the selector examples), the identity between the spectral and the flip form of the total influence, and what the paper says about the literature |
 | Paper 31: Theorem 1 (for every crossed-roof solid, with any numbers of roof and floor facets and `−1 < c ≤ 0`: there are increasing functions `U` and `V` with the stated slopes such that the planar maps of the six charts are isometric on each wall, roof facet and floor facet, and two points of closed charts have the same image if and only if they are the same point and it lies on every chart between theirs in the order roof, `A`, `B`, `C`, `D`, floor) and Theorem 2 (an oblique member with `c = −1/2`, `a = b = 2` and two roof and two floor facets), with the steps of the proof (the functions `U` and `V`, the metric identity, the case analysis of the contacts, the example) | `DurerDV.checkStrictRoofNet` and `checkObliqueExample` (`lean/Research/TaskV/Durer/ExactTests.lean`), whose types are the frozen statements `StrictRoofNet` and `ObliqueExample` of `Challenge.lean` (SHA-256 `7729aa00…7dfb`); proved by `DurerDV.strictRoofNet` and `obliqueExample`; `Audit.lean` prints the definitions and the axioms | the 8 modules built and checked with `leanchecker` by Codex in two new empty directories, any warning or error counting as a failure (21 November 2026, 04:56–05:01 UTC; 40 commands with exit code 0, identical `.olean` files), again by the final reviewer in a new directory (17:08–17:10 UTC), the 8 repository versions again by Claude Code in two new empty directories on the author's Mac (22 November 2026, 21:39–21:40 UTC), and all 8 in the whole-project rebuild of version 1.26.0 (`certificates/durer-crossed-roofs/lean-package/`); the axiom lists are exactly the three standard axioms; `decide` only compares ranks of charts and small numbers, checked by the kernel, and there is no `native_decide`; the final reviewer compared the Lean maps with a generic hinge-by-hinge unfolding of the convex hull for 300 random members and for 300 with non-convex profiles and found no defect (its program is in the certificate archive), and Claude Code recomputed the net of the example and the angles of Section 4; not checked with comparator or nanoda (see below). Not formalized: Corollary 1 (that the maps give a net: that the solid is a convex polyhedron with the facets described, that the cut edges form a Hamiltonian path and that the cut surface is a disk whose image is a simple polygon), the reduction to `c ≤ 0`, Section 4 (the rectangular case, the angle check showing that O'Rourke's theorem does not apply to the example, the comparison with other classes), and what the paper says about the literature |
 | Paper 32: Theorem A (for all finite trees `G` and `H`: if the core of `G` has at least two vertices, every core weight of `G` is at least 2, the leaves of the core have weights that occur nowhere else in the core, and sets of core vertices with equal total weights contain the same leaves of the core, then `X_G = X_H` implies that `G` and `H` are isomorphic) and Theorem B (the same conclusion when the core of `G` has at least two vertices, every core weight is at least 2, no core weight is the sum of the weights of a set of at least two core vertices, and at most one leaf of the core has a weight that occurs at another core vertex), with `X` compared through the numbers of proper colourings with prescribed colour classes, and with the steps of the proofs (equal colouring counts give equal counts of ordered partitions into connected blocks, the number of leaves and the core weights, the core cuts and their decoding, the records and their order, adjacency and weights, the extraction of the coloured connected sets, the peeling step and its induction, attaching the leaves) | `StanleyContinuation.check_anchorReconstruction` (`lean/Research/TaskV/Stanley/CheckAnchor.lean`) and `StanleyContinuation.check_peelingReconstruction` (`lean/Research/TaskV/Stanley/CheckPeel.lean`), whose types are the frozen statements `AnchorReconstruction` of `ChallengeA.lean` (SHA-256 `683c4463…6591`) and `PeelingReconstruction` of `ChallengePeel.lean` (frozen version SHA-256 `dcc0d30a…c8a3`; the repository version differs only in its `import` line); proved by `StanleyContinuation.anchorReconstruction` and `peelingReconstruction` | the 26 files of the import closure of Theorem A and the 30 of Theorem B, each with a root module of Codex's package, built and checked with `leanchecker` by Codex in two new empty directories each, with warnings treated as errors (27 November 2026: Theorem A, 27 modules, 03:01–03:17 UTC, 114 commands; Theorem B, 31 modules, 05:11–05:27 UTC, 130 commands; all with exit code 0 and identical `.olean` files, with an audit of the axioms of 86 and 92 public theorems and lemmas), the types, axioms and definitions checked again by each of the two final reviewers with plain `lean` against Codex's compiled files, without rebuilding, the 38 repository versions again by Claude Code in two new empty directories on the author's Mac (27 November 2026, 18:11–18:18 UTC), and all 38 in the whole-project rebuild of version 1.27.0 (`certificates/stanley-chromatic-trees/lean-package/`); the axiom lists of the two checks are exactly the three standard axioms (two audited lemmas use fewer); no `decide`, no `native_decide`; the final reviewers tested the statements and the examples with programs of their own (for every `n` from 4 to 18 no member of family A shares `X` with another tree; for `n ≤ 20` no member of family B shares `X` with another proper tree with the same core weights; the peeling lemma on all coloured trees with at most 8 vertices and 3 colours; the encoding `SameCSF` against `X` on all 52 graphs with at most 5 vertices), and Claude Code checked the examples of Section 5 against the literal Lean hypotheses, with programs that are not published; not checked with comparator or nanoda (see below). Not formalized: Section 5 (the bounds on the number of leaves of the core, the constructions of the two families, the small members and the incomparability examples), the computer checks of the final reviewers, and what the paper says about the literature |
+| Paper 33: Theorem A (for every `n ≥ 0`, every read-once formula `a` on `n + 1` variables, built from constants, literals and binary `conj` and `disj`, and every coordinate `i` with `influenceAt a.eval i > 0`: `drop a.eval i < (π²/2) · influenceAt a.eval i`, with the Fourier entropy in natural logarithms, the drop averaged over the two restrictions of `x_i` and the influence in its spectral form) and Theorem B (for every real `c < π²/2` there are `n`, a read-once formula on `n + 1` variables and a coordinate of positive influence with `c · influenceAt < drop`), with the steps of the proofs (the Walsh pairing, the influence as a product along the path, the law of the lowest block met, the path sum, the properties of the kernel, the staircase potential, the closed form and the limit of the cutoff, the geometric cells, the oriented paths and the construction); Corollary C (the supremum is `π²/2` and is not attained) as the theorem `exact_supremum`, derived from the two | `Fei.ReadOnceDrop.check_upper`, `check_lower` and `exact_supremum` (`lean/Research/TaskV/FEIReadOnce/CheckSharp.lean`); the types of `check_upper` and `check_lower` are the frozen statements `StrictUpper` and `SharpFromBelow` of `Challenge.lean` (frozen version SHA-256 `d842aa5b…7947`; the repository version differs only in its `import` line), which imports the frozen statement file `lean/Research/TaskV/FEI/Challenge.lean` of Paper 30 (SHA-256 `b277a582…53c6`, unchanged); proved by `Fei.ReadOnceDrop.strictUpper` and `sharpFromBelow`; `exact_supremum` was written after the freeze and is not frozen | the 12 modules of Theorem A (with the earlier check file `CheckStrictUpper.lean`, which is not in the repository) and the 14 modules of both theorems (with the imported file of Paper 30 and a root module), each built and checked with `leanchecker` by Codex in two new empty directories, with warnings treated as errors (27 November 2026: Theorem A, 18:50–19:09 UTC, 29 commands per directory; both theorems, 20:38–20:46 UTC, 9 commands per directory, with one `leanchecker` pass that replayed all 14 modules; all with exit code 0 and identical `.olean` files, with an audit of the axioms of 8 and 10 theorems; an earlier attempt stopped at a setup error and is kept on record), the receipts, the hashes and the build logs checked by each of the two final reviewers, without rebuilding, the 12 repository versions and the imported file of Paper 30 again by Claude Code in two new empty directories on the author's Mac (28 November 2026, 18:33–18:41 UTC), and all 12 in the whole-project rebuild of version 1.28.0 (`certificates/fei-read-once-drop/lean-package/`); Mathlib was taken from a shared prebuilt cache, and Codex ran `leanchecker` without `--fresh`; the axiom lists of the three checks are exactly the three standard axioms; the tactic `decide` is used only in the example file `Semantics.lean`, which the check file does not import, and there is no `native_decide`; Codex compared the path identity with a direct Walsh transform for 341 formulas, the reviewer of the written proof checked the pairing on 2,526 coordinates of 400 random formulas, the final reviewers computed 14,659 pairs of a formula and a coordinate by truth tables (largest ratio 4.66879) and rebuilt the construction from the Lean file (`I_0 = q^d` exactly for 15 pairs `(ν, d)`, ratio 4.93090 for `ν = 6`, `d = 512`), and Claude Code compared the path identity with truth tables on 150 further formulas, all without finding a ratio above `π²/2` (checks, not proofs; of these programs only Codex's is in the certificate archive); not checked with comparator or nanoda (see below). Not formalized: the conversion to bits, the reduction of Shmalo's class of formulas (gates of any fan-in, negations at gates, no constants) to that of the statements, the consequence `H(f) ≤ (π²/2) I(f)` for read-once formulas, the remarks of Section 7 (the route of the written proof, whose curl identity is proved in Lean but not used, repeated variables and the computer checks), and what the paper says about the literature |
 
 Each OEIS theorem is stated for every integer power series satisfying the
 defining equation. The energy is `∑ |eigenvalues|`, using
@@ -3116,13 +3248,47 @@ theorems are given in its certificate). Outside comments, the forbidden tokens
 occur only as the intentional `sorry`s of the comparator challenge files, the
 same hits as for version 1.26.0
 (`logs/clean-replay-v1.27.0-forbidden-tokens.log`).
-`logs/lean-sources-sha256.txt` lists 4094 files. The full record is in
+`logs/lean-sources-sha256.txt` listed 4094 files. The full record is in
 `logs/clean-replay-v1.27.0-receipt.json`, and the logs of every module are in
 `logs/clean-replay-v1.27.0-logs.tar.gz`.
 
+For version 1.28.0, which adds the 12 Lean files of Paper 33 (in
+`lean/Research/TaskV/FEIReadOnce/`) and one `import` line in
+`lean/Research.lean` (`Research.TaskV.FEIReadOnce.CheckSharp`), the whole
+project, 4096 modules (the 4084 of version 1.27.0 and the 12 new ones), was
+rebuilt in one pass from a new empty directory on the author's Windows
+computer, from 18:42 UTC on 28 November 2026 to 08:05 UTC on 29 November 2026,
+with up to 12 jobs (compilation until 02:27 UTC, then `leanchecker`); the
+sources were `lean/Research.lean` and `lean/Research/` of the release tree.
+Every module compiled, and every module except `Research` passed
+`leanchecker`, without a second attempt; no attempt ended with a Lean error.
+The project's queue of OpenAI Codex jobs had been stopped since 06:14 UTC on
+28 November 2026; during the rebuild only the state files of the Codex
+software were written on that computer (last at 08:07 UTC on 29 November), and
+according to a recursive file listing taken after the rebuild, no file in
+Codex's earlier project directories on that computer (`ai4math-codex*`,
+`ai4math-lean-worker`) was written or created during the rebuild. After the
+rebuild the SHA-256 hashes of all 4098 files of the source directory (4096
+Lean files and two Python generator scripts) were compared with
+`lean/Research.lean` and `lean/Research/`: no difference; the directory
+`lean/Comparator/` was not rebuilt here (it is unchanged since version 1.13.0,
+and the CI workflow checks it). All 4096 modules compiled, with the same 97
+warning lines in 15 older modules as for versions 1.21.0 to 1.27.0, none in
+Paper 33, and with no error and no `sorry`, and 4095 modules passed
+`leanchecker`; the remaining one is the module `Research`, which has only
+imports and no constants and was exempted, as before. All 116,918 printed
+axiom lists (116,908 for version 1.27.0; the check file of Paper 33 prints 10)
+are subsets of the three axioms above. Outside comments, the forbidden tokens
+occur only as the intentional `sorry`s of the comparator challenge files, the
+same hits as for version 1.27.0
+(`logs/clean-replay-v1.28.0-forbidden-tokens.log`).
+`logs/lean-sources-sha256.txt` lists 4106 files. The full record is in
+`logs/clean-replay-v1.28.0-receipt.json`, and the logs of every module are in
+`logs/clean-replay-v1.28.0-logs.tar.gz`.
+
 ### Comparator check of the completely formalized papers
 
-The completely formalized papers other than Papers 1, 2, 7 and 11 to 32 are also checked with
+The completely formalized papers other than Papers 1, 2, 7 and 11 to 33 are also checked with
 [comparator](https://github.com/leanprover/comparator). For each such paper,
 a challenge file in `lean/Comparator/` states the
 checked theorems with `sorry` proofs and imports only the paper's frozen
@@ -3180,8 +3346,10 @@ for version 1.24.0 for the same papers
 ([run 44671967866](https://github.com/Horace-Maxwell/ai4math-results/actions/runs/44671967866)),
 for version 1.25.0 for the same papers
 ([run 45045963062](https://github.com/Horace-Maxwell/ai4math-results/actions/runs/45045963062)),
-and for version 1.26.0 for the same papers
-([run 45195458895](https://github.com/Horace-Maxwell/ai4math-results/actions/runs/45195458895)).
+for version 1.26.0 for the same papers
+([run 45195458895](https://github.com/Horace-Maxwell/ai4math-results/actions/runs/45195458895)),
+and for version 1.27.0 for the same papers
+([run 46176292363](https://github.com/Horace-Maxwell/ai4math-results/actions/runs/46176292363)).
 Paper 6 is not in the workflow: a comparator run of its 35 theorems takes much
 longer than those of the other papers (more than 30 minutes on the computer
 used for version 1.13.0), and we have not tried it on GitHub's machines. It was
@@ -3257,12 +3425,11 @@ the whole project described above, but not by an independent kernel;
 `lean/Research/TaskL/Semigroup/CheckSemigroup.lean` restates the frozen
 statements.
 
-**Papers 17 to 32 have not been checked with comparator or nanoda.** They
+**Papers 17 to 33 have not been checked with comparator or nanoda.** They
 have no challenge files in `lean/Comparator/` and no configuration in
 `ci/comparator/`. Their proofs have been replayed by the Lean kernel with
 `leanchecker` in Codex's two builds of each package, in the build of each
-final reviewer (the final reviewers of Paper 32 checked the types and axioms
-with plain `lean` against Codex's compiled files and did not rebuild), in the two builds of the repository versions on the
+final reviewer (the final reviewers of Paper 32 checked the types and axioms with plain `lean` against Codex's compiled files, and those of Paper 33 checked the receipts and the build logs; neither rebuilt), in the two builds of the repository versions on the
 author's Mac and in the rebuild of the whole project described above, but
 not by an independent kernel; the files
 `lean/Research/TaskN/Antichain/CheckAntichain.lean`,
@@ -3280,8 +3447,10 @@ not by an independent kernel; the files
 `lean/Research/TaskT/HellyFive/Check.lean`,
 `lean/Research/TaskV/Illumination/Check.lean`,
 `lean/Research/TaskV/FEI/Check.lean`, `lean/Research/TaskV/Durer/ExactTests.lean`,
-`lean/Research/TaskV/Stanley/CheckAnchor.lean` and `lean/Research/TaskV/Stanley/CheckPeel.lean`
-restate the frozen statements (those of Paper 30 by composing the proof lemmas).
+`lean/Research/TaskV/Stanley/CheckAnchor.lean`, `lean/Research/TaskV/Stanley/CheckPeel.lean` and
+`lean/Research/TaskV/FEIReadOnce/CheckSharp.lean`
+restate the frozen statements (those of Paper 30 by composing the proof lemmas; the check file of Paper 33
+also proves `exact_supremum`, which is not frozen).
 
 For version 1.13.0, the same comparator, lean4export and nanoda versions were
 run locally by OpenAI Codex on 9 October 2026, on macOS, where the landrun
@@ -3395,6 +3564,7 @@ lake build Research.TaskV.Illumination.Check  # Paper 29: restates the frozen st
 lake build Research.TaskV.FEI.Check  # Paper 30: proves the six frozen statements from the proof lemmas, printing the axioms
 lake build Research.TaskV.Durer.ExactTests Research.TaskV.Durer.Audit  # Paper 31: restates StrictRoofNet and ObliqueExample, printing the axioms; Audit also prints the definitions
 lake build Research.TaskV.Stanley.CheckAnchor Research.TaskV.Stanley.CheckPeel  # Paper 32: restates AnchorReconstruction and PeelingReconstruction (the files print no axioms)
+lake build Research.TaskV.FEIReadOnce.CheckSharp Research.TaskV.FEIReadOnce.Semantics  # Paper 33: CheckSharp restates StrictUpper and SharpFromBelow and proves exact_supremum, printing the two statements and the axioms; Semantics compiles the nine examples of the statement file
 ```
 
 Toolchain: Lean 4.34.1, mathlib v4.34.1 (commit `d13f23b723b8a846827a245b89c10fc7d3f11612`).
@@ -3559,7 +3729,7 @@ superseded hypothesis (`P > 0`); Lemma 10 of the paper assumes `P ≥ μ`.
 
 ## Layout
 
-- `papers/`: LaTeX sources and PDFs of the thirty-two papers.
+- `papers/`: LaTeX sources and PDFs of the thirty-three papers.
 - `ATTEMPTS.md`: every problem we worked on, and what became of it.
 - `certificates/icg-q3-general/`: programs, logs and reviews for versions 1.1 to 1.5 of Paper 1, kept as records and not used by versions 2 and 3; `certificates/icg-q3-general/lean-package-v2/`: the manifest, receipt and build logs of the Lean package of Paper 1, version 2; `certificates/icg-q3-general/lean-package-v3/`: the same for version 3 (115 modules: the 70 of version 2 and the 45 of `lean/Research/TaskE/`).
 - `certificates/icg-equal-parity/`: programs, logs and a negative control for Theorem 3 and Proposition 15 of Paper 1, version 1.5 (Proposition 15 is withdrawn in version 2); `PROOF-working-note.md` is the working note.
@@ -3596,10 +3766,11 @@ superseded hypothesis (`P > 0`); Lemma 10 of the paper assumes `P ≥ μ`.
 - `certificates/fei-nonflat-spectra/lean-package/`: the same for the Lean files of Paper 30 (both statement files, and an earlier attempt that stopped before building).
 - `certificates/durer-crossed-roofs/lean-package/`: the same for the Lean files of Paper 31 (and two earlier attempts that stopped at setup errors).
 - `certificates/stanley-chromatic-trees/lean-package/`: the same for the Lean files of Paper 32 (two acceptance runs, one for each theorem, whose source files together are the 38 files of the repository, and the two final reviews and the search for prior work).
+- `certificates/fei-read-once-drop/lean-package/`: the same for the Lean files of Paper 33 (two acceptance runs, one for Theorem A and one for both theorems, the second of which has the 12 files of the repository among its sources, an earlier attempt that stopped at a setup error, the freeze record, the written proofs, the reviews and the search for prior work).
 - `certificates/oeis-hanna/lean-package-v2/`: the manifest, receipt and build logs of the Lean package of Paper 2, version 2.
 - The files `PROOF-working-note.md` and `CONTRACT.md` in these folders are the agents' working records; they may refer to files that are not included here.
-- `lean/`: Lake project with all Lean 4 proofs (`Research.lean` imports all of them). The completely formalized papers each have a folder with the frozen statement file `Challenge.lean`, its known-answer tests, the proof modules (`Proof/`) and `Check.lean`: `lean/Research/Backfill/Paper1/` (Paper 1, version 2; statement files `Challenge.lean` and `SupplementStatements.lean`, tests `ChallengeTests.lean` and `NarrowContractTests.lean`, the proof modules in the same directory, with no `Proof/` folder, and the check file `FinalContractAudit.lean`; the proofs also use the older modules `lean/Research/ICG*.lean`), `lean/Research/TaskE/` (Paper 1, version 3; the main statement file `Challenge.lean`, six auxiliary statement files `Challenge*.lean`, the tests `StatementTests.lean`, the proof modules in the same directory, with no `Proof/` folder, `Main.lean` with the main theorem, and the check file `FinalTaskEAudit.lean`; the proofs also use the modules of version 2), `lean/Research/Backfill/Paper2/` (Paper 2, version 2; the proof modules are in the same directory, with no `Proof/` folder), `lean/Research/Backfill/Paper3/` (Paper 3, version 2; with the two data generators in `Proof/TS/gen/` and `Proof/Small/gen/`), `lean/Research/Backfill/Paper4/` (Paper 4, version 2), `lean/Research/Backfill/Paper5/` (Paper 5, version 2; the three supplementary statement files are in `Supplement/`), `lean/Research/Backfill/Paper6/` (Paper 6, version 2; statement files `ChallengeV3.lean` and `BridgeChallenge.lean`, tests `ChallengeV3Tests.lean`, check file `CheckPaper6.lean`, and the proof modules in the same directory), `lean/Research/Backfill/Paper7/` (Paper 7, version 2; the 31 statement and test files, the proof modules and the check file `ClaudePaper7FinalPackage.lean` are all in this directory, with no `Proof/` folder and no `Check.lean`), `lean/Research/Backfill/Paper8/` (Paper 8, version 2; further known-answer tests in `Proof/Tests/`), `lean/Research/AxialMSZ/` (Paper 9), `lean/Research/WordRepTensor/` (Paper 10; version 2 adds `TaskF/`) and `lean/Research/CographDist/` (Paper 11; the statement file `Challenge.lean`, the tests `ChallengeTests.lean`, the proof modules `Family.lean`, `Eigen.lean` and `Main.lean` in the same directory, with no `Proof/` folder, and the check file `Audit.lean`) and `lean/Research/TaskG/` (Paper 12; the statement file `Challenge.lean`, which reuses the definitions of `lean/Research/AxialMSZ/Challenge.lean`, the proof modules `Data.lean`, `Axes.lean`, `Forms.lean`, `Automorphism.lean`, `Simplicity.lean` and `Main.lean` in the same directory, with no `Proof/` folder and no separate tests, and the check file `Check.lean`) and `lean/Research/TaskH/` (Paper 13; the statement files `Challenge.lean`, `CaseFive.lean`, `CaseSix.lean` and `CaseSeven.lean`, the tests `ExactTests.lean`, `ExactTestsFive.lean`, `ExactTestsSix.lean` and `ExactTestsSeven.lean`, the main files `MainFour.lean` to `MainSeven.lean`, the proof modules in the same directory and in `Five/`, `Six/` and `Seven/`; `Seven/SevenCheck.lean` restates the case `k = 7`; for all `k` (version 2), the assembly `OriginalQuestionTwoAssembly.lean`, the tests `OriginalQuestionTwoTests.lean`, and the proof modules in `General/`, `Gao/`, `Fan/` and `Bai/`), `lean/Research/TaskJ/Rank/` (Paper 14; the statement file `Challenge.lean` for Theorems 1 and 2, the proof modules `Parameters.lean`, `RankValues.lean` and `Proof.lean` and the check file `CheckRank.lean`, and in `Extension/` the statement file `Challenge.lean` for Theorem 3, eight proof modules and the check file `CheckExtension.lean`; no separate tests), `lean/Research/TaskJ/Grid/` (Paper 15; the statement file `Challenge.lean`, the 25 proof modules `Grid*.lean`, `Proof.lean` and the check file `CheckGrid.lean`; no separate tests), `lean/Research/TaskL/Semigroup/` (Paper 16; the statement file `Challenge.lean`, the 9 proof modules `Foundations.lean`, `FBase.lean`, `AlgebraCore.lean`, `AlgebraSwap.lean`, `Algebra.lean`, `CoverStep.lean`, `Terminal.lean`, `Interval.lean` and `Even.lean`, `Proof.lean` and the check file `CheckSemigroup.lean`; no separate tests), `lean/Research/TaskN/Antichain/` (Paper 17; the statement file `Challenge.lean`, the 8 proof modules `Numeric.lean`, `TreeCode.lean`, `GraphTransport.lean`, `TreeRoot.lean`, `BridgeWeights.lean`, `SequenceGraph.lean`, `TreePolynomial.lean` and `CompareCore.lean`, `Proof.lean` and the check file `CheckAntichain.lean`; no separate tests), `lean/Research/TaskN/Parking/` (Paper 18; the statement file `Challenge.lean`, the 9 proof modules `ParkGaps.lean`, `ParkSums.lean`, `ParkClassification.lean`, `SpacingWord.lean`, `SpacingPalCount.lean`, `ParkWalk.lean`, `ParkPrefix.lean`, `ParkBand.lean` and `SpacingCount.lean`, `Proof.lean` and the check file `CheckParking.lean`; no separate tests), `lean/Research/TaskP/PrimeMedialRacks/` (Paper 19; the statement file `Challenge.lean`, the 10 proof modules `IsoTransfer.lean`, `DisplacementData.lean`, `DisplacementGroup.lean`, `PrimeOrbits.lean`, `PrimeAction.lean`, `Coordinates.lean`, `CoordinatesCore.lean`, `Affine.lean`, `ClassCount.lean` and `Enumeration.lean`, `Proof.lean` and the check file `CheckRack.lean`; no separate tests), `lean/Research/TaskP/GradedWilf/` (Paper 20; the statement file `Challenge.lean`, the 6 proof modules `WilfScalar.lean`, `WilfLayers.lean`, `WilfAtoms.lean`, `WilfBasis.lean`, `WilfLow.lean` and `WilfHigh.lean`, `Proof.lean` and the check file `CheckWilf.lean`; no separate tests), `lean/Research/TaskR/CSS/` (Paper 21; the statement file `Challenge.lean`, the 6 proof modules `Geometry.lean`, `Residues.lean`, `Radius.lean`, `Volume.lean`, `ExclusionFinite.lean` and `Exclusion.lean`, `Proof.lean` and the check file `CheckCSS.lean`; no separate tests), `lean/Research/TaskR/A7/` (Paper 22; the statement file `Challenge.lean`, the 5 proof modules `Data.lean` (the terrace and its tables), `Kernel.lean`, `Cert.lean`, `Interpret.lean` and `Counting.lean`, `Proof.lean` and the check file `CheckA7.lean`; no separate tests), `lean/Research/TaskP/RootRadius/` (Paper 23, namespace `TaskP.GraphRootRadius`; the statement file `Challenge.lean`, the 11 proof modules `JoinDecomposition.lean`, `JoinPolynomial.lean`, `PetalCoefficient.lean`, `PetalEvaluation.lean`, `RootData.lean`, `Scale.lean`, `LogLimit.lean`, `UpperEstimate.lean`, `DiskZero.lean`, `RootDisk.lean` and `LowerBound.lean`, `Proof.lean` and the check file `CheckRootRadius.lean`; no separate tests), `lean/Research/TaskP/RectangleDefect/` (Paper 24; the statement file `Challenge.lean`, the 15 proof modules `RectCounts.lean`, `RowPlacement.lean`, `RowSplit.lean`, `StripLayout.lean`, `SmallRows.lean`, `BoundaryRows.lean`, `BoundaryWidths.lean`, `IntervalPacking.lean`, `BoundedBezout.lean`, `BalanceCases.lean`, `BalanceConstruction.lean`, `UpperCount.lean`, `UpperSparse.lean`, `LowerFamily.lean` and `MatchingLower.lean`, `Proof.lean` and the check file `CheckRectangle.lean`; no separate tests), `lean/Research/TaskP/GeomSimplex/` (Paper 25; the statement file `Challenge.lean`, the 13 proof modules `Packing.lean`, `TCoordinates.lean`, `TDiameter.lean`, `TLength.lean`, `TTetrahedron.lean`, `UCoordinates.lean`, `ULower.lean`, `UUpper.lean`, `UTetrahedron.lean`, `PyramidGeometry.lean`, `PyramidCorners.lean`, `PyramidDiameter.lean` and `PyramidTransport.lean`, `Proof.lean` and the check file `CheckSimplex.lean`; no separate tests), `lean/Research/TaskS/` (Paper 26; in `B/` the statement file `Challenge.lean`, the 8 proof modules `RationalLine.lean`, `Split.lean`, `KernelRounding.lean`, `BasisCoordinates.lean`, `Balanced.lean`, `Hull.lean`, `Upper.lean` and `Lower.lean`, `Proof.lean` and the check file `CheckB.lean`; in `C/` the statement file `Challenge.lean`, the 9 proof modules `Coordinates.lean`, `Frequencies.lean`, `Projected.lean`, `Lift.lean`, `Geometry.lean`, `ProjectionLattice.lean`, `ProjectionBody.lean`, `SimplexMeasure.lean` and `ProjectionModel.lean`, `Proof.lean` and the check files `CheckC.lean` and `MeasureAudit/CheckC.lean`; and `Shared/Sawtooth.lean`, used by both; no separate tests) , `lean/Research/TaskU/` (Paper 27; in `H5/` the statement file `Challenge.lean` of the minimum, the 33 proof modules `Fourier.lean`, `Blocks.lean`, `WitnessRows.lean`, `WitnessBase.lean`, `WitnessEval.lean`, `Witness.lean`, `Cyc5.lean`, `CycEval.lean`, `CycPos.lean`, `CycNorm.lean`, `CycPhase.lean`, `CycMoments.lean`, `Profile.lean`, `Normalize.lean`, `Phase.lean`, `RayMoments.lean`, `Factors.lean`, `ProfileEval.lean`, `TraceWords.lean`, `TraceProfile.lean`, `IntegerFactors.lean`, `CycRoots.lean`, `RayCancellation.lean`, `TraceLower.lean`, `TraceOrbit.lean`, `TraceCongruence.lean`, `TraceIntegral.lean`, `SmallMultiples.lean`, `Quotient.lean`, `Divisibility.lean`, `TraceFinal.lean`, `TraceAugment.lean` and `Minimum.lean` (`Witness.lean` and `Minimum.lean` contain the theorems `Proof.witnessValue` and `Proof.leastPositiveMultiple`; there is no `Proof.lean`), the audit file `Audit.lean` and the check files `CheckWitness.lean` and `Check.lean`; in `H5B/` the statement file `ChallengeB.lean` of the classification, the 23 proof modules `LiftRing.lean`, `BTrace.lean`, `Residues.lean`, `UnitTable.lean`, `UnitResidues.lean`, `BTraceImage.lean`, `Seeds.lean`, `SeedMarginals.lean`, `Insert.lean`, `RowsValue.lean`, `LiftBlock.lean`, `LiftData.lean`, `LiftColumns.lean`, `LiftCorrection.lean`, `LiftShift.lean`, `Construct.lean`, `PrimeOrbit.lean`, `PrimeBasis.lean`, `PrimeRing.lean`, `PrimeExtract.lean`, `Necessity.lean`, `CoprimeCongruence.lean` and `CoprimeSeeds.lean`, `ProofB.lean` and the check file `CheckB.lean`; no separate tests), `lean/Research/TaskT/HellyFive/` (Paper 28; the statement file `Challenge.lean`, the 28 proof modules `LowerTransfer.lean`, `UpperTransfer.lean`, `UpperTransferGeometry.lean`, `UpperTransferMaximal.lean`, `UpperTransferCount.lean`, `Midpoints.lean`, `UpperCharge.lean`, `UpperGeom.lean`, `UpperWeights.lean`, `UpperThreeData.lean`, `UpperThreeTable.lean`, `UpperThree.lean`, `PlanarData.lean`, `PlanarTable.lean`, `PlanarObstructionCross.lean`, `PlanarObstruction.lean`, `PlanarUpper.lean`, `DimensionOne.lean`, `FiniteGeometry.lean`, `WitnessTwo.lean`, `WitnessThree.lean`, `WitnessFour.lean`, `CorePositive.lean`, `CoreNegative.lean`, `FiniteKernels.lean`, `FiberProjection.lean`, `LiftLayers.lean` and `LiftAttainable.lean`, `Proof.lean`, the check file `Check.lean` and the four audit modules `BridgeAudit.lean`, `FiniteAudit.lean`, `FiniteHellyLower.lean` and `UpperTransferAudit.lean`, on which the proof does not depend; no separate tests), `lean/Research/TaskV/Illumination/` (Paper 29; the statement file `Challenge.lean`, the 5 proof modules `Lower.lean`, `Planar.lean`, `Gaps.lean`, `Upper.lean` and `Result.lean`, and the check file `Check.lean`; no separate tests), `lean/Research/TaskV/FEI/` (Paper 30; the statement files `Challenge.lean` and `UpperChallenge.lean`, the 5 proof modules `Walsh.lean`, `Determinant.lean`, `Analysis.lean`, `Layer.lean` and `UpperAnalysis.lean`, and the check file `Check.lean`, which composes the proof lemmas; there is no `Proof.lean`; no separate tests), `lean/Research/TaskV/Durer/` (Paper 31; the statement file `Challenge.lean`, the 5 proof modules `Arc.lean`, `Metric.lean`, `Contacts.lean`, `Example.lean` and `Proof.lean`, the check file `ExactTests.lean` and the audit file `Audit.lean`; no separate tests) and `lean/Research/TaskV/Stanley/` (Paper 32; the statement files `ChallengeA.lean` and `ChallengePeel.lean`, the 34 proof modules in the same directory, with no `Proof/` folder, among them `AnchorProof.lean` and `PeelProof.lean`, and the check files `CheckAnchor.lean` and `CheckPeel.lean`; no separate tests). `lean/Comparator/` holds the challenge files for the comparator check below.
-- `.github/workflows/comparator.yml` and `ci/comparator/`: the comparator check of the completely formalized papers (see below; the workflow does not include Paper 6, whose configuration `ci/comparator/paper6.json` was used locally, and Papers 1, 2, 7 and 11 to 32 have no configuration).
+- `lean/`: Lake project with all Lean 4 proofs (`Research.lean` imports all of them). The completely formalized papers each have a folder with the frozen statement file `Challenge.lean`, its known-answer tests, the proof modules (`Proof/`) and `Check.lean`: `lean/Research/Backfill/Paper1/` (Paper 1, version 2; statement files `Challenge.lean` and `SupplementStatements.lean`, tests `ChallengeTests.lean` and `NarrowContractTests.lean`, the proof modules in the same directory, with no `Proof/` folder, and the check file `FinalContractAudit.lean`; the proofs also use the older modules `lean/Research/ICG*.lean`), `lean/Research/TaskE/` (Paper 1, version 3; the main statement file `Challenge.lean`, six auxiliary statement files `Challenge*.lean`, the tests `StatementTests.lean`, the proof modules in the same directory, with no `Proof/` folder, `Main.lean` with the main theorem, and the check file `FinalTaskEAudit.lean`; the proofs also use the modules of version 2), `lean/Research/Backfill/Paper2/` (Paper 2, version 2; the proof modules are in the same directory, with no `Proof/` folder), `lean/Research/Backfill/Paper3/` (Paper 3, version 2; with the two data generators in `Proof/TS/gen/` and `Proof/Small/gen/`), `lean/Research/Backfill/Paper4/` (Paper 4, version 2), `lean/Research/Backfill/Paper5/` (Paper 5, version 2; the three supplementary statement files are in `Supplement/`), `lean/Research/Backfill/Paper6/` (Paper 6, version 2; statement files `ChallengeV3.lean` and `BridgeChallenge.lean`, tests `ChallengeV3Tests.lean`, check file `CheckPaper6.lean`, and the proof modules in the same directory), `lean/Research/Backfill/Paper7/` (Paper 7, version 2; the 31 statement and test files, the proof modules and the check file `ClaudePaper7FinalPackage.lean` are all in this directory, with no `Proof/` folder and no `Check.lean`), `lean/Research/Backfill/Paper8/` (Paper 8, version 2; further known-answer tests in `Proof/Tests/`), `lean/Research/AxialMSZ/` (Paper 9), `lean/Research/WordRepTensor/` (Paper 10; version 2 adds `TaskF/`) and `lean/Research/CographDist/` (Paper 11; the statement file `Challenge.lean`, the tests `ChallengeTests.lean`, the proof modules `Family.lean`, `Eigen.lean` and `Main.lean` in the same directory, with no `Proof/` folder, and the check file `Audit.lean`) and `lean/Research/TaskG/` (Paper 12; the statement file `Challenge.lean`, which reuses the definitions of `lean/Research/AxialMSZ/Challenge.lean`, the proof modules `Data.lean`, `Axes.lean`, `Forms.lean`, `Automorphism.lean`, `Simplicity.lean` and `Main.lean` in the same directory, with no `Proof/` folder and no separate tests, and the check file `Check.lean`) and `lean/Research/TaskH/` (Paper 13; the statement files `Challenge.lean`, `CaseFive.lean`, `CaseSix.lean` and `CaseSeven.lean`, the tests `ExactTests.lean`, `ExactTestsFive.lean`, `ExactTestsSix.lean` and `ExactTestsSeven.lean`, the main files `MainFour.lean` to `MainSeven.lean`, the proof modules in the same directory and in `Five/`, `Six/` and `Seven/`; `Seven/SevenCheck.lean` restates the case `k = 7`; for all `k` (version 2), the assembly `OriginalQuestionTwoAssembly.lean`, the tests `OriginalQuestionTwoTests.lean`, and the proof modules in `General/`, `Gao/`, `Fan/` and `Bai/`), `lean/Research/TaskJ/Rank/` (Paper 14; the statement file `Challenge.lean` for Theorems 1 and 2, the proof modules `Parameters.lean`, `RankValues.lean` and `Proof.lean` and the check file `CheckRank.lean`, and in `Extension/` the statement file `Challenge.lean` for Theorem 3, eight proof modules and the check file `CheckExtension.lean`; no separate tests), `lean/Research/TaskJ/Grid/` (Paper 15; the statement file `Challenge.lean`, the 25 proof modules `Grid*.lean`, `Proof.lean` and the check file `CheckGrid.lean`; no separate tests), `lean/Research/TaskL/Semigroup/` (Paper 16; the statement file `Challenge.lean`, the 9 proof modules `Foundations.lean`, `FBase.lean`, `AlgebraCore.lean`, `AlgebraSwap.lean`, `Algebra.lean`, `CoverStep.lean`, `Terminal.lean`, `Interval.lean` and `Even.lean`, `Proof.lean` and the check file `CheckSemigroup.lean`; no separate tests), `lean/Research/TaskN/Antichain/` (Paper 17; the statement file `Challenge.lean`, the 8 proof modules `Numeric.lean`, `TreeCode.lean`, `GraphTransport.lean`, `TreeRoot.lean`, `BridgeWeights.lean`, `SequenceGraph.lean`, `TreePolynomial.lean` and `CompareCore.lean`, `Proof.lean` and the check file `CheckAntichain.lean`; no separate tests), `lean/Research/TaskN/Parking/` (Paper 18; the statement file `Challenge.lean`, the 9 proof modules `ParkGaps.lean`, `ParkSums.lean`, `ParkClassification.lean`, `SpacingWord.lean`, `SpacingPalCount.lean`, `ParkWalk.lean`, `ParkPrefix.lean`, `ParkBand.lean` and `SpacingCount.lean`, `Proof.lean` and the check file `CheckParking.lean`; no separate tests), `lean/Research/TaskP/PrimeMedialRacks/` (Paper 19; the statement file `Challenge.lean`, the 10 proof modules `IsoTransfer.lean`, `DisplacementData.lean`, `DisplacementGroup.lean`, `PrimeOrbits.lean`, `PrimeAction.lean`, `Coordinates.lean`, `CoordinatesCore.lean`, `Affine.lean`, `ClassCount.lean` and `Enumeration.lean`, `Proof.lean` and the check file `CheckRack.lean`; no separate tests), `lean/Research/TaskP/GradedWilf/` (Paper 20; the statement file `Challenge.lean`, the 6 proof modules `WilfScalar.lean`, `WilfLayers.lean`, `WilfAtoms.lean`, `WilfBasis.lean`, `WilfLow.lean` and `WilfHigh.lean`, `Proof.lean` and the check file `CheckWilf.lean`; no separate tests), `lean/Research/TaskR/CSS/` (Paper 21; the statement file `Challenge.lean`, the 6 proof modules `Geometry.lean`, `Residues.lean`, `Radius.lean`, `Volume.lean`, `ExclusionFinite.lean` and `Exclusion.lean`, `Proof.lean` and the check file `CheckCSS.lean`; no separate tests), `lean/Research/TaskR/A7/` (Paper 22; the statement file `Challenge.lean`, the 5 proof modules `Data.lean` (the terrace and its tables), `Kernel.lean`, `Cert.lean`, `Interpret.lean` and `Counting.lean`, `Proof.lean` and the check file `CheckA7.lean`; no separate tests), `lean/Research/TaskP/RootRadius/` (Paper 23, namespace `TaskP.GraphRootRadius`; the statement file `Challenge.lean`, the 11 proof modules `JoinDecomposition.lean`, `JoinPolynomial.lean`, `PetalCoefficient.lean`, `PetalEvaluation.lean`, `RootData.lean`, `Scale.lean`, `LogLimit.lean`, `UpperEstimate.lean`, `DiskZero.lean`, `RootDisk.lean` and `LowerBound.lean`, `Proof.lean` and the check file `CheckRootRadius.lean`; no separate tests), `lean/Research/TaskP/RectangleDefect/` (Paper 24; the statement file `Challenge.lean`, the 15 proof modules `RectCounts.lean`, `RowPlacement.lean`, `RowSplit.lean`, `StripLayout.lean`, `SmallRows.lean`, `BoundaryRows.lean`, `BoundaryWidths.lean`, `IntervalPacking.lean`, `BoundedBezout.lean`, `BalanceCases.lean`, `BalanceConstruction.lean`, `UpperCount.lean`, `UpperSparse.lean`, `LowerFamily.lean` and `MatchingLower.lean`, `Proof.lean` and the check file `CheckRectangle.lean`; no separate tests), `lean/Research/TaskP/GeomSimplex/` (Paper 25; the statement file `Challenge.lean`, the 13 proof modules `Packing.lean`, `TCoordinates.lean`, `TDiameter.lean`, `TLength.lean`, `TTetrahedron.lean`, `UCoordinates.lean`, `ULower.lean`, `UUpper.lean`, `UTetrahedron.lean`, `PyramidGeometry.lean`, `PyramidCorners.lean`, `PyramidDiameter.lean` and `PyramidTransport.lean`, `Proof.lean` and the check file `CheckSimplex.lean`; no separate tests), `lean/Research/TaskS/` (Paper 26; in `B/` the statement file `Challenge.lean`, the 8 proof modules `RationalLine.lean`, `Split.lean`, `KernelRounding.lean`, `BasisCoordinates.lean`, `Balanced.lean`, `Hull.lean`, `Upper.lean` and `Lower.lean`, `Proof.lean` and the check file `CheckB.lean`; in `C/` the statement file `Challenge.lean`, the 9 proof modules `Coordinates.lean`, `Frequencies.lean`, `Projected.lean`, `Lift.lean`, `Geometry.lean`, `ProjectionLattice.lean`, `ProjectionBody.lean`, `SimplexMeasure.lean` and `ProjectionModel.lean`, `Proof.lean` and the check files `CheckC.lean` and `MeasureAudit/CheckC.lean`; and `Shared/Sawtooth.lean`, used by both; no separate tests) , `lean/Research/TaskU/` (Paper 27; in `H5/` the statement file `Challenge.lean` of the minimum, the 33 proof modules `Fourier.lean`, `Blocks.lean`, `WitnessRows.lean`, `WitnessBase.lean`, `WitnessEval.lean`, `Witness.lean`, `Cyc5.lean`, `CycEval.lean`, `CycPos.lean`, `CycNorm.lean`, `CycPhase.lean`, `CycMoments.lean`, `Profile.lean`, `Normalize.lean`, `Phase.lean`, `RayMoments.lean`, `Factors.lean`, `ProfileEval.lean`, `TraceWords.lean`, `TraceProfile.lean`, `IntegerFactors.lean`, `CycRoots.lean`, `RayCancellation.lean`, `TraceLower.lean`, `TraceOrbit.lean`, `TraceCongruence.lean`, `TraceIntegral.lean`, `SmallMultiples.lean`, `Quotient.lean`, `Divisibility.lean`, `TraceFinal.lean`, `TraceAugment.lean` and `Minimum.lean` (`Witness.lean` and `Minimum.lean` contain the theorems `Proof.witnessValue` and `Proof.leastPositiveMultiple`; there is no `Proof.lean`), the audit file `Audit.lean` and the check files `CheckWitness.lean` and `Check.lean`; in `H5B/` the statement file `ChallengeB.lean` of the classification, the 23 proof modules `LiftRing.lean`, `BTrace.lean`, `Residues.lean`, `UnitTable.lean`, `UnitResidues.lean`, `BTraceImage.lean`, `Seeds.lean`, `SeedMarginals.lean`, `Insert.lean`, `RowsValue.lean`, `LiftBlock.lean`, `LiftData.lean`, `LiftColumns.lean`, `LiftCorrection.lean`, `LiftShift.lean`, `Construct.lean`, `PrimeOrbit.lean`, `PrimeBasis.lean`, `PrimeRing.lean`, `PrimeExtract.lean`, `Necessity.lean`, `CoprimeCongruence.lean` and `CoprimeSeeds.lean`, `ProofB.lean` and the check file `CheckB.lean`; no separate tests), `lean/Research/TaskT/HellyFive/` (Paper 28; the statement file `Challenge.lean`, the 28 proof modules `LowerTransfer.lean`, `UpperTransfer.lean`, `UpperTransferGeometry.lean`, `UpperTransferMaximal.lean`, `UpperTransferCount.lean`, `Midpoints.lean`, `UpperCharge.lean`, `UpperGeom.lean`, `UpperWeights.lean`, `UpperThreeData.lean`, `UpperThreeTable.lean`, `UpperThree.lean`, `PlanarData.lean`, `PlanarTable.lean`, `PlanarObstructionCross.lean`, `PlanarObstruction.lean`, `PlanarUpper.lean`, `DimensionOne.lean`, `FiniteGeometry.lean`, `WitnessTwo.lean`, `WitnessThree.lean`, `WitnessFour.lean`, `CorePositive.lean`, `CoreNegative.lean`, `FiniteKernels.lean`, `FiberProjection.lean`, `LiftLayers.lean` and `LiftAttainable.lean`, `Proof.lean`, the check file `Check.lean` and the four audit modules `BridgeAudit.lean`, `FiniteAudit.lean`, `FiniteHellyLower.lean` and `UpperTransferAudit.lean`, on which the proof does not depend; no separate tests), `lean/Research/TaskV/Illumination/` (Paper 29; the statement file `Challenge.lean`, the 5 proof modules `Lower.lean`, `Planar.lean`, `Gaps.lean`, `Upper.lean` and `Result.lean`, and the check file `Check.lean`; no separate tests), `lean/Research/TaskV/FEI/` (Paper 30; the statement files `Challenge.lean` and `UpperChallenge.lean`, the 5 proof modules `Walsh.lean`, `Determinant.lean`, `Analysis.lean`, `Layer.lean` and `UpperAnalysis.lean`, and the check file `Check.lean`, which composes the proof lemmas; there is no `Proof.lean`; no separate tests), `lean/Research/TaskV/Durer/` (Paper 31; the statement file `Challenge.lean`, the 5 proof modules `Arc.lean`, `Metric.lean`, `Contacts.lean`, `Example.lean` and `Proof.lean`, the check file `ExactTests.lean` and the audit file `Audit.lean`; no separate tests), `lean/Research/TaskV/Stanley/` (Paper 32; the statement files `ChallengeA.lean` and `ChallengePeel.lean`, the 34 proof modules in the same directory, with no `Proof/` folder, among them `AnchorProof.lean` and `PeelProof.lean`, and the check files `CheckAnchor.lean` and `CheckPeel.lean`; no separate tests) and `lean/Research/TaskV/FEIReadOnce/` (Paper 33; the statement file `Challenge.lean`, which imports `lean/Research/TaskV/FEI/Challenge.lean` of Paper 30, the examples `Semantics.lean`, the 9 proof modules in the same directory, with no `Proof/` folder, and the check file `CheckSharp.lean`). `lean/Comparator/` holds the challenge files for the comparator check below.
+- `.github/workflows/comparator.yml` and `ci/comparator/`: the comparator check of the completely formalized papers (see below; the workflow does not include Paper 6, whose configuration `ci/comparator/paper6.json` was used locally, and Papers 1, 2, 7 and 11 to 33 have no configuration).
 - `certificates/`: certificate programs, their outputs and the OEIS b-files used.
 - `logs/`: build logs, statement audits and source hashes from the clean
   rebuilds. `roldan-q3-lean-build-receipt.json` predates the formalization of
@@ -4495,6 +4666,76 @@ superseded hypothesis (`P > 0`); Lemma 10 of the paper assumes `P ≥ μ`.
   or of Theorem B, and no published or preprint theorem that contains either
   of them as a special case, was found. This reports the coverage of the
   search, not a guarantee that it was complete.
+- Paper 33: the question is from Y. Shmalo (*Read-once formulas and a question
+  of Han on the Fourier entropy-influence conjecture*,
+  github.com/yspennstate/han-question-read-once-formulas, file
+  `paper/han_question_read_once_trees.tex` at commit d32eef7f, 11 November
+  2026, Remark 5.6; Zenodo, 10.5281/zenodo.24140172), a preprint that answers
+  Question 3.1 of X. Han (Combinatorica 45 (2025), Paper No. 4;
+  arXiv:2312.08271v2) negatively (an earlier negative answer, also with
+  read-once formulas, was posted by Y. Zhang on 15 October 2026,
+  github.com/mxym/math, file `research/han-fourier-overlap-20261015/PAPER.md`
+  at commit c4e0d9e7, a manuscript that is AI-assisted and not refereed:
+  monotone read-once formulas on `2^d` variables, built level by level from
+  binary AND and OR gates, in which every coordinate `i` has `Σ_{S ∌ i} |f̂(S)
+  f̂(S ∪ {i})| ≥ (3d/8) I_i`; it does not consider the entropy drop). The
+  kernel and the expression of `D_k` through it (Lemma 5.2), the path identity
+  (in the proof of Theorem 5.1), the bound `D_k < (5 + ln 4) I_k` (Theorem
+  5.1), the value `π²/2` of the integral, the statement, with a Riemann-sum
+  argument, that ratios approaching `π²/2` occur, and the numerical values are
+  in that preprint. The method, the potential and the alternating construction
+  are those of Shmalo's sharp theorem for the erasure entropy (*Good
+  coordinates in the Fourier entropy-influence conjecture*,
+  github.com/yspennstate/fei-good-coordinates, commit 89fd86d4, Theorem 4.3
+  and Lemma 4.4), and the split `D = E + J` with the bound for `J` is in his
+  note github.com/yspennstate/fourier-entropy-influence-one-coordinate (commit
+  5fe16951, Lemmas 2 and 3; the split is attributed there to Appendix B of M.
+  J. González, P. MacManus and M. C. Pereyra, arXiv:2606.00246v2); the theorem
+  numbers refer to the cited commits. The comparison of constants rests on R.
+  O'Donnell and L.-Y. Tan (ICALP 2013; arXiv:1304.1347v1), S. Chakraborty, R.
+  Kulkarni, S. V. Lokam and N. Saurabh (Theoret. Comput. Sci. 654 (2016)),
+  Shmalo's paper on two-input gates
+  (github.com/yspennstate/fei-read-once-two-input, commit 8d044caa, Theorem
+  1.1; Zenodo, 10.5281/zenodo.24465313), R. Hod (arXiv:1711.00762v1) and R.
+  O'Donnell, J. Wright and Y. Zhou (ICALP 2011, symmetric functions and
+  read-once decision trees). Codex searched on 21 November 2026 (17:33–17:36
+  UTC: web searches, the two repositories of Shmalo and an index of
+  AI-assisted preprints, with two failed Zenodo searches), on 27 November
+  before the freeze (01:01–01:04 and 02:42 UTC: the current versions of both
+  of Shmalo's manuscripts, six months of the arXiv and public problem lists)
+  and again in each round; the reviewer of the written proof searched the
+  arXiv, the web and Shmalo's repositories; on 27 November (21:13–21:29 UTC) a
+  Claude Code agent listed Shmalo's 261 public repositories, cloned 20 of them
+  and searched their files and histories, and queried Zenodo, the arXiv, the
+  aiXiv index, GitHub (issues, commits, code and repositories, and the file
+  trees of several repositories of AI-assisted mathematics), Semantic Scholar,
+  OpenAlex and scite (some GitHub searches hit rate limits and most were
+  repeated; code searches that returned nothing were not taken as evidence);
+  Claude Code checked at 21:34 and 21:41 UTC that the repositories cited were
+  unchanged and that no newer repository of Shmalo concerns the question, and
+  the reviewer of the paper checked again at 21:50–21:57 UTC. On the day of
+  the release, 29 November 2026 (08:11–08:25 UTC), Claude Code searched again
+  (Shmalo's public repositories, 268 at that time, and the commits, issues,
+  pull requests, releases and forks of the four cited here, all unchanged; the
+  arXiv, whose listings reached 26 November, so that submissions after about
+  25 November 19:00 UTC were not yet announced; the OpenAlex and Semantic
+  Scholar lists of works citing Han, O'Donnell, Wright and Zhou, O'Donnell and
+  Tan, Chakraborty, Kulkarni, Lokam and Saurabh, and González, MacManus and
+  Pereyra, where Semantic Scholar refused one query twice because of a rate
+  limit before answering; GitHub repositories, issues, pull requests, commits
+  and code; the records of several AI projects, among them
+  1337isnot1337/solved-conjectures, trureturing, formal-conjectures,
+  astrafala/Conjectures, openai/math and lefttosolve2/open-math-agents; the
+  aiXiv problem page; Zenodo and DataCite). It found no statement of the bound
+  `D_i < (π²/2) I_i` or of the value of the supremum, and one related public
+  work not described before, the earlier negative answer of Zhang to Han's
+  question described above (its proof was not checked). Private work, MathDB,
+  zbMATH and Google Scholar were not searched, and code searches that returned
+  nothing were not taken as evidence. No earlier statement or proof that
+  `π²/2` is the supremum, or of the bound `D_i < (π²/2) I_i`, was found; on 29
+  November 2026 (08:12 UTC) Shmalo's manuscript (commit d32eef7f) still stated
+  the question as open. This reports the coverage of the search, not a
+  guarantee that it was complete.
 - Roldán's conjecture, case q = 3 (the formalization here is of a known
   result):
   - S. Park, *Exact Energy Maximisation for Integral Circulant Graphs of
@@ -4540,7 +4781,7 @@ superseded hypothesis (`P > 0`); Lemma 10 of the paper assumes `P ≥ μ`.
 
 ## Tool and computational resource disclosure
 
-This work was carried out from 25 September 2026 to 28 November 2026 (UTC) in a
+This work was carried out from 25 September 2026 to 29 November 2026 (UTC) in a
 workflow directed by the author, using two AI coding agents:
 
 - OpenAI Codex (desktop app; models `gpt-6-astra`, `gpt-6-sol`, `gpt-6.1-sol`,
@@ -5554,6 +5795,67 @@ their `import` lines), compiled the repository versions again and checked them
 with `leanchecker` on the author's Mac, and rebuilt the whole Lean project. No
 human mathematician has read the proofs of Paper 32. Besides the final reviews and the searches for prior work described above, a further independent Claude Code agent (model Claude Opus 5.5), which had written none of the files, reviewed the paper, and two more reviewed the release (the README, the certificates, the receipts and the release notes; the second only the parts written after the rebuild of the whole project); their corrections were applied. The author has read Paper 32 and, using a side-by-side table, compared its Lean statements with Theorems A and B of the paper.
 
+Paper 33 (version 1.28.0) was produced from 21 to 29 November 2026. It
+comes from the Codex session of Paper 30: after the search for problems of 21
+November described above, the author asked that Codex continue on the Fourier
+entropy–influence conjecture, together with two other problems (the third
+request quoted above), and Claude Code started a Codex session for this at
+03:53 UTC (model GPT-6.2-Astra, reasoning level ultra), under the same rules.
+In its search for prior work this session read Shmalo's repository on Han's
+question (03:58 UTC). From 05:03 UTC on 21 November Codex worked in the serial
+queue, one task at a time, each round started by Claude Code. In the round
+started at 17:31 UTC on 21 November, Codex turned to Shmalo's question and,
+according to the file times, wrote the proof between 17:34 and 17:38 UTC and
+checked the path identity on 341 formulas (17:35 UTC). In the rounds of 27
+November, started at 01:00, 02:41, 02:53, 03:55, 04:29, 05:03, 05:46, 18:17,
+18:45, 19:32 and 20:35 UTC (the time stamps of Claude Code's instructions in
+the session logs), Codex wrote and compiled the statement files (01:02–01:05
+UTC), revised the written proof according to its review and froze the
+statements (02:44:15 UTC), and completed the Lean proofs, Theorem A with its
+acceptance at 19:09 UTC and both theorems with the joint acceptance at 20:46
+UTC. The Lean proofs follow the written proof, except that the upper bound
+uses a potential instead of Green's theorem and the lower bound an estimate on
+geometric cells instead of a limit of Riemann sums (Remark 13 of the paper).
+
+Between the rounds of 01:00 and 02:41 UTC on 27 November, Claude Code started
+two Claude Code agents (model Claude Opus 5.5) that had written none of the
+files; their model family differs from Codex's. One reviewed the written proof
+(02:22–02:26 UTC; it re-derived every step and checked the path identity and
+the bound numerically), the other compared the statement files with Shmalo's
+question and definitions (review dated 02:24 UTC); both approved. The
+statement reviewer noted that the strict inequality of `StrictUpper` is
+stronger than the question requires, so that the result is reported as
+including that the supremum is not attained, and that the freeze record should
+also pin the source of the imported file of Paper 30, which it does. Codex
+incorporated the editorial remarks on the written proof in a revised version
+before the freeze; the approval refers to the original version. The final
+reviews were done by Claude Code agents (model Claude Opus 5.5) that had
+written none of the files: for Theorem A (review dated 19:29 UTC on 27
+November) and for Theorem B, the joint check and `exact_supremum` (review
+dated 21:12 UTC). They read the statements, the written proofs and the proof
+files, recomputed the hashes, checked the receipts and read the build logs,
+but did not rebuild the formalization, and tested the statements and the
+construction with programs of their own (14,659 pairs of a formula and a
+coordinate from 3,000 random read-once formulas with at most 11 variables,
+largest ratio 4.66879, and a hill-climbing search over paths, at most 4.8434;
+the construction rebuilt from the Lean file, with `I_0 = q^d` confirmed
+exactly for 15 pairs `(ν, d)` and the ratio 4.93090 for `ν = 6`, `d = 512`).
+Both decisions were PASS, with no blocking remarks; their advisory notes (that
+the Lean proofs take other routes than the written proof, that
+`exact_supremum` is not a frozen statement, that `leanchecker` trusted the
+prebuilt Mathlib files, and the scope of the result) were taken into account.
+A further Claude Code agent searched for prior work (21:13–21:29 UTC; see the
+prior-work section).
+
+On 28 November 2026 (19:08 UTC) the author chose to publish the result as Paper 33 of version
+1.28.0. Claude Code checked the sources and the theorem numbers of the cited
+preprints, ran the additional computations reported in Remark 15 of the paper,
+wrote the paper from Codex's manuscripts, the reviews and the Lean files,
+moved the 12 Lean files into the repository (changing only their `import`
+lines), compiled the repository versions again and checked them with
+`leanchecker` on the author's Mac, and rebuilt the whole Lean project. No
+human mathematician has read the proofs of Paper 33. Besides the final reviews and the searches for prior work described above, a further independent Claude Code agent (model Claude Opus 5.5), which had written none of the files, reviewed the paper, and two more reviewed the release (the README, the certificates, the receipts and the release notes; the second only the parts written after the rebuild of the whole project); their corrections were applied. The author has read Paper 33 and, using a side-by-side table, compared its Lean statements with its Theorems.
+
 For versions 1.9.0 and 1.10.0 the final review before release was done by
 an independent Claude Code agent instead of OpenAI Codex, whose usage quota
 had run out (the author's decision; version 1.4.0 was handled the same way).
@@ -5657,8 +5959,7 @@ and took no part in this rebuild. For version 1.27.0, Claude Code (model Claude 
 files of Paper 32 in their repository versions and rebuilt the whole Lean
 project from a new empty directory, as described above, and drafted the
 changes to the README and ATTEMPTS.md, which the two independent agents named in the disclosure of Paper 32 as the reviewers of the release reviewed with the certificates, the receipts and the release notes; OpenAI Codex made the
-statement files and the Lean proofs of Paper 32, as described above, and
-took no part in this rebuild.
+statement files and the Lean proofs of Paper 32, as described above, and took no part in this rebuild. For version 1.28.0, Claude Code (model Claude Opus 5.5) rechecked the Lean files of Paper 33 in their repository versions and rebuilt the whole Lean project from a new empty directory, as described above, and drafted the changes to the README and ATTEMPTS.md, which the two independent agents named in the disclosure of Paper 33 as the reviewers of the release reviewed with the certificates, the receipts and the release notes; OpenAI Codex made the statement files and the Lean proofs of Paper 33, as described above, and took no part in this rebuild.
 
 AI systems are not authors. The author takes full responsibility for the content.
 

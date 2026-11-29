@@ -1,0 +1,59 @@
+{
+ "package": "fei-read-once-drop",
+ "codex_acceptance": {
+  "receipts": [
+   "acceptance/strict-upper-2026-11-27T185033Z/PASS.json",
+   "acceptance/sharp-both-2026-11-27T203837Z/PASS.json",
+   "acceptance/strict-upper-2026-11-27T185033Z/pins.json",
+   "acceptance/sharp-both-2026-11-27T203837Z/pins.json"
+  ],
+  "note": "Codex acceptance runs on the author's Mac (logs only; build directories not included); local paths replaced by <workspace> and the reviewers' scratch directory by <claude-scratch>. acceptance/strict-upper-2026-11-27T185014Z is a first attempt that stopped before building because Lake did not find Mathlib; it produced no outputs and is kept for the record. The repository files are those of the sharp-both acceptance (pins.json)."
+ },
+ "repository_recheck": {
+  "computer": "the author's Mac",
+  "lean": "Lean 4.34.1 (arm64-apple-darwin)",
+  "start_utc": "2026-11-28T18:33Z",
+  "end_utc": "2026-11-28T18:41Z",
+  "procedure": "The 12 repository files (Research.TaskV.FEIReadOnce; only import lines differ from the accepted files) and their dependency Research.TaskV.FEI.Challenge compiled module by module with lean -DautoImplicit=false -DrelaxedAutoImplicit=false -R <lean dir>, each module replayed with leanchecker, in two new empty output directories (root1 2026-11-28T18:33Z to 2026-11-28T18:38Z, root2 2026-11-28T18:38Z to 2026-11-28T18:41Z), by repository-recheck-logs.tar.gz/mac_compile_generic.py.",
+  "olean_identical": true,
+  "root1": {
+   "modules": 13,
+   "compile_rc0": 13,
+   "leanchecker_rc0": 13,
+   "warnings": 0,
+   "errors": 0,
+   "axiom_lists": {
+    "Fei.ReadOnceDrop.strictUpper": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.diagonalIntegral_limit": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.exists_dyadic_lower_sum": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.lowerGridPath_bound": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.sharpFromBelow_of_lowerGridPaths": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.realize_lower_grid": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.sharpFromBelow": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.check_upper": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.check_lower": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.exact_supremum": "propext, Classical.choice, Quot.sound"
+   }
+  },
+  "root2": {
+   "modules": 13,
+   "compile_rc0": 13,
+   "leanchecker_rc0": 13,
+   "warnings": 0,
+   "errors": 0,
+   "axiom_lists": {
+    "Fei.ReadOnceDrop.strictUpper": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.diagonalIntegral_limit": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.exists_dyadic_lower_sum": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.lowerGridPath_bound": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.sharpFromBelow_of_lowerGridPaths": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.realize_lower_grid": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.sharpFromBelow": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.check_upper": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.check_lower": "propext, Classical.choice, Quot.sound",
+    "Fei.ReadOnceDrop.exact_supremum": "propext, Classical.choice, Quot.sound"
+   }
+  }
+ },
+ "whole_project": "logs/clean-replay-v1.28.0-receipt.json"
+}

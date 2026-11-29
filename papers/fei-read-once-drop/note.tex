@@ -1,0 +1,975 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+ pdftitle={The one-coordinate Fourier entropy drop of read-once formulas: the supremum is pi^2/2},
+ pdfauthor={Horace Dong}}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\repoversion}{1.28.0}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hf}{\widehat f}
+
+\title{The one-coordinate Fourier entropy drop of read-once formulas:\\ the supremum is $\pi^2/2$}
+\author{Horace Dong\\ \small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0002-7554-7548}{0009-0002-7554-7548}}
+\date{29 November 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+For a Boolean function $f$ on the uniform cube and a coordinate $i$, let $D_i(f)$ be
+the drop of the Fourier entropy, in natural logarithms, when $x_i$ is fixed (averaged
+over the two values), and let $I_i(f)$ be the influence of~$i$. Shmalo proved
+$D_i<(5+\ln4)\,I_i$ for read-once formulas, described formulas along which, he stated,
+the ratio $D_i/I_i$ increases to $\pi^2/2$, and wrote that he did not know whether
+$\pi^2/2$ is its supremum. We show that it is: $D_i<(\pi^2/2)\,I_i$ for every read-once AND/OR
+formula with literals and constants and every coordinate of positive influence, and for
+every $c<\pi^2/2$ some such formula and coordinate have $D_i>c\,I_i$. Hence the
+supremum is $\pi^2/2$ and it is not attained. The main new step is the strict upper
+bound; the lower half makes rigorous a statement of Shmalo. The method is a direct transfer of
+Shmalo's own proof of the sharp constant for the erasure entropy at the leaves of
+read-once formulas: the same path lemma, the same potential and the same alternating
+construction, applied to the kernel that he introduced for $D_i$; the value $\pi^2/2$ of
+the integral involved is also his. The result is narrow. It does not improve the known
+Fourier entropy--influence constant for read-once formulas, and the general conjecture of
+Friedgut and Kalai remains open. Both bounds are formally verified in Lean~4 from
+definitions of the Walsh coefficients, the entropy and the restrictions; the supremum
+statement is a checked corollary. The proofs and the formalization were produced by AI
+agents working under the author's direction; their role is described at the end of the
+paper.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For $f:\{-1,1\}^n\to\{-1,1\}$ and $S\subseteq[n]$ let $\chi_S(x)=\prod_{j\in S}x_j$
+and $\hf(S)=2^{-n}\sum_xf(x)\chi_S(x)$, under the uniform measure. By Parseval the
+numbers $\hf(S)^2$ sum to~$1$. In this paper the \emph{Fourier entropy} is taken in
+natural logarithms,
+\[
+H(f)=-\sum_S\hf(S)^2\ln\hf(S)^2\qquad(0\ln0=0),
+\]
+the \emph{influence} of a coordinate $i$ is $I_i(f)=\sum_{S\ni i}\hf(S)^2$, and the
+total influence is $I(f)=\sum_iI_i(f)$. The Fourier entropy--influence (FEI)
+conjecture of Friedgut and Kalai~\cite{fk} asks for an absolute constant $C$ with
+$H(f)\le C\,I(f)$ for all Boolean functions; it is open. It is known for symmetric
+functions and read-once decision trees (O'Donnell, Wright and Zhou~\cite{owz}) and for
+read-once formulas over gates of bounded arity (O'Donnell and Tan~\cite{ot}); for
+read-once formulas over AND, OR, XOR and NOT gates it was proved by Chakraborty,
+Kulkarni, Lokam and Saurabh~\cite{ckls}; for
+read-once formulas over gates of fan-in two (which include AND and OR of any fan-in),
+Shmalo~\cite[Theorem~1.1]{shmt} gives the constant $6.4573$ in bits, by a
+computer-assisted interval computation, against the lower bound $6.4547837$ that follows
+from the construction of Hod~\cite{hod} (see~\cite{shmt}).
+
+\paragraph{The entropy drop.} For a coordinate $i$ let $f_{i\to1}$ and $f_{i\to-1}$
+be the restrictions of $f$ to $x_i=1$ and $x_i=-1$, functions of the other $n-1$
+coordinates, and
+\[
+D_i(f)=H(f)-\tfrac12\bigl(H(f_{i\to1})+H(f_{i\to-1})\bigr).
+\]
+Since $I_j(f)$ is the average of $I_j(f_{i\to\pm1})$ for $j\ne i$, an inequality
+$D_i(f)\le K\,I_i(f)$ at one coordinate of every nonconstant function of a class closed
+under restrictions gives $H\le K\,I$ on the class, by induction on~$n$.
+Gonz\'alez, MacManus and Pereyra~\cite{gmp} isolate this inequality and prove it for
+several classes. Han~\cite[Question~3.1]{han}, in the course of his proof, asked whether
+there is a universal $c$ such that every Boolean function has a coordinate $k$ with
+$\sum_{S\not\ni k}|\hf(S)\hf(S\cup\{k\})|\le c\,I_k(f)$, and observed that this would
+lead to the conjecture by an inductive argument.
+Shmalo~\cite{shmq} answered Han's question negatively, with read-once formulas. (An
+earlier negative answer, also with read-once formulas, was posted by Y.~Zhang on 15
+October 2026~\cite{zhang}: monotone read-once formulas on $2^d$ variables, built level by
+level from binary AND and OR gates, in which every coordinate $i$ has
+$\sum_{S\not\ni i}|\hf(S)\hf(S\cup\{i\})|\ge\frac{3d}8\,I_i$; it does not consider the
+entropy drop.) In
+the same paper proved that the entropy form does hold on this class: for every
+read-once formula over AND, OR and NOT gates of any fan-in and every variable $k$ read
+by it, $D_k(f)<(5+\ln4)\,I_k(f)\approx6.386\,I_k(f)$ \cite[Theorem~5.1]{shmq}. In
+\cite[Remark~5.6]{shmq} he notes that this constant is not sharp, computes the integral
+$\int_0^1\Phi(1,x^2)x^{-2}\,dx=\pi^2/2=4.9348\ldots$ of the kernel $\Phi$ of his
+Lemma~5.2, observes that for a special choice of parameters the sum in his path identity
+is a Riemann sum of this integral, describes a family of gate sequences, realizable by
+formulas up to arbitrarily small errors, along which he states that the ratios
+$D_k/I_k$ increase to $\pi^2/2$ ($4.9250$ and $4.93480$ in two examples), reports a
+search that found nothing larger,
+and ends: ``We do not know whether $\pi^2/2$ is the supremum of $D_k(f)/I_k(f)$ over
+read-once formulas.'' The title of Shmalo's paper refers to Han's Question~3.1; the
+$\pi^2/2$ question is Shmalo's own.
+
+\paragraph{The result.} A read-once formula here is built from the constants, the
+literals $x_j$ and $\neg x_j$, and binary $\wedge$ and $\vee$, with disjoint sets of
+variables below the two inputs of every gate (definitions in Section~\ref{sec:defs}).
+
+\begin{theorem}[strict upper bound]\label{thm:upper}
+For every read-once formula on $n\ge1$ variables, with function $f$, and every
+coordinate $i$ with $I_i(f)>0$,
+\[
+D_i(f)<\frac{\pi^2}{2}\,I_i(f).
+\]
+\end{theorem}
+
+\begin{theorem}[sharpness]\label{thm:sharp}
+For every real $c<\pi^2/2$ there are $n\ge1$, a read-once formula on $n$ variables with
+function $f$, and a coordinate $i$ with $I_i(f)>0$ and $D_i(f)>c\,I_i(f)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:sup}
+Over all read-once formulas and coordinates of positive influence, the supremum of
+$D_i(f)/I_i(f)$ is $\pi^2/2$, and it is not attained. In bits the supremum is
+$\pi^2/(2\ln2)=7.1194\ldots$.
+\end{corollary}
+
+\noindent Theorems~\ref{thm:upper} and~\ref{thm:sharp} are formally verified in Lean~4
+as two statements that were frozen before the Lean proofs were written
+(Section~\ref{sec:lean}). Corollary~\ref{cor:sup} follows from them in two lines; it is
+also checked in Lean, as an additional theorem \texttt{exact\_supremum} that was not
+part of the frozen statements. The conversion to bits (only $H$ changes, by the factor
+$1/\ln2$) is not in Lean. The class of Theorem~\ref{thm:upper} gives the same functions
+and coordinates as Shmalo's: negations at gates can be pushed to the leaves by De
+Morgan's laws, gates of larger fan-in can be grouped into binary ones, a constant input
+can be simplified away (leaving a constant or a constant-free formula), and $D_i$ and
+$I_i$ do not change under negation of $f$ or of an input. In Shmalo's class every
+variable read by $f$ has positive influence. So the corollary answers his question in the
+affirmative. The new content is mainly Theorem~\ref{thm:upper}: Shmalo's best proved
+bound was $(5+\ln4)\,I_i$. Theorem~\ref{thm:sharp} makes rigorous a statement in
+Shmalo's remark.
+
+\paragraph{Prior work and what is new.} Every ingredient of the proof is in Shmalo's
+work, and we credit it as follows.
+\begin{itemize}
+\item The question, the kernel (his $\Phi$, our $F$ below:
+$\Phi(a^2,b^2)=b^2F(|a/b|)$), the expression of $D_k$ as a sum of the kernel over
+coefficient pairs \cite[Lemma~5.2]{shmq}, a path identity for $D_k/I_k$ along the path
+from the leaf to the output (the telescoping identity in the proof of
+\cite[Theorem~5.1]{shmq}), the value $\pi^2/2$ of the integral, the statement that
+ratios approaching $\pi^2/2$ occur (with the Riemann-sum argument behind it), and
+numerical values are in~\cite{shmq}. His remark also reports a search over finite
+sequences of gate parameters that found no value above $\pi^2/2$; the output of his beam
+search in the repository (\texttt{code/q31\_readonce\_beam.out}) has the best value
+$4.7702$.
+\item The method is that of his sharp theorem for a different quantity, the
+\emph{erasure entropy} $E_i(f)$, the conditional entropy of the event $i\in U$ given
+$U\setminus\{i\}$ for the spectral sample $U$: every relevant leaf of a read-once
+AND/OR formula has $E_i/I_i<\pi/\ln2$ in bits (that is, $\pi$ in nats), and this is
+sharp \cite[Theorem~4.3]{shmg}. Its proof uses a path lemma in the form we use, with
+the probabilities $P_{r-1}-P_r$ of the lowest nonempty block \cite[Lemma~4.4]{shmg}, a
+potential $\Theta$ whose decrease dominates every step of the staircase, and the
+alternating construction with sibling ORs and ANDs of $\nu$ fresh variables and pass
+probability $1-2^{-\nu}$. The Lean proof of Theorem~\ref{thm:upper} uses the same
+potential with the kernel $F$ in place of his erasure kernel, and the formulas of
+Theorem~\ref{thm:sharp} are his construction. Our method is therefore a direct transfer
+of his.
+\item His published results do not already give Corollary~\ref{cor:sup}. The drop splits
+as $D_i=E_i+J_i$, with $J_i$ a Jensen--Shannon divergence
+(\cite[Lemma~2]{shmo}, from~\cite[Appendix~B]{gmp}), and $J_i\le(2/\ln2)\,I_i$ in bits,
+that is $J_i\le2I_i$ in nats \cite[Lemma~3]{shmo}; with \cite[Theorem~4.3]{shmg}
+this gives only $D_i<(\pi+2)\,I_i\approx5.1416\,I_i$, which is not sharp.
+\end{itemize}
+What is new, as far as the searches described at the end of the paper found, is
+(i)~the strict upper bound $D_i<(\pi^2/2)\,I_i$ for all read-once formulas, which settles
+Shmalo's question, obtained by transferring the potential argument to $F$ (which needs
+that $F$ is increasing and that $t\mapsto F(1+2t)$ is concave) together with a closed
+form of the finite cutoff of the integral; and (ii)~a complete proof, verified in Lean
+from the definitions, of both halves, including a proof, for finite formulas and without
+a limit of Riemann sums, of the lower half that Shmalo stated. On 29
+November 2026 (08:12~UTC) Shmalo's repository (commit \texttt{d32eef7f}) still stated the
+question as open (see the end of the paper).
+
+\paragraph{Scope.} The corollary is a statement about one restriction step. By the
+induction above, Theorem~\ref{thm:upper} gives $H(f)\le(\pi^2/2)\,I(f)$ in nats, that is
+$H\le7.1194\,I$ in bits, for read-once AND/OR formulas (not formalized); this is weaker
+than the constant $6.4573$ of~\cite{shmt}. Since the supremum is taken over all
+coordinates, it also does not limit what the inductive method can give when a suitable
+coordinate is chosen at each step. The general FEI conjecture is untouched.
+Paper~30 of the repository~\cite{p30} contains the project's earlier, unrelated results on
+the FEI conjecture (a product inequality for Walsh coefficients and two conditional
+bounds); the Lean statements of the present paper import the definitions of the Walsh
+coefficients from \texttt{Challenge.lean}, one of its two statement files.
+
+\section{Definitions}\label{sec:defs}
+
+We use the conventions of the Lean statements. A point of $\{-1,1\}^n$ is identified with
+the set $x\subseteq[n]$ of its coordinates equal to $-1$, and a Boolean value
+\emph{true} is identified with $-1$. Then $\chi_S(x)=(-1)^{|S\cap x|}$, and
+$\hf(S)=2^{-n}\sum_x f(x)\chi_S(x)$ is the Walsh coefficient; its square
+$\hf(S)^2$ is the \emph{mass} of~$S$.
+
+\begin{definition}\label{def:main}
+Let $n\ge1$, $f:\{-1,1\}^n\to\{-1,1\}$ and $i\in[n]$.
+\begin{itemize}
+\item $H(f)=\sum_S-\hf(S)^2\ln\hf(S)^2$, the sum over all $S\subseteq[n]$, with
+$0\ln0=0$.
+\item $f_{i\to1}$ and $f_{i\to-1}$ are the functions of the other $n-1$ coordinates,
+kept in their order, obtained by setting $x_i=1$ or $x_i=-1$.
+\item $I_i(f)=\sum_{S\ni i}\hf(S)^2$ (spectral influence).
+\item $D_i(f)=H(f)-\frac12\bigl(H(f_{i\to1})+H(f_{i\to-1})\bigr)$.
+\end{itemize}
+\end{definition}
+
+\begin{definition}\label{def:formula}
+A \emph{formula} on $n$ variables is a constant (true or false), a literal $x_j$ or
+$\neg x_j$ with $j\in[n]$, or $\varphi\wedge\psi$ or $\varphi\vee\psi$ for formulas
+$\varphi,\psi$. Its variable set is the set of indices of its literals. It is
+\emph{read-once} if at every $\wedge$ and $\vee$ the two inputs are read-once and have
+disjoint variable sets. The literal $x_j$ is true at $x$ exactly when $x_j=-1$, and
+$\neg x_j$ exactly when $x_j=1$; a formula computes the function $f$ with $f(x)=-1$
+when it is true at~$x$. Variables that do not occur are allowed.
+\end{definition}
+
+\noindent A coordinate that does not occur has $I_i=0$. For the two-variable formula
+$x_1\wedge x_2$ all four masses are $1/4$, $I_1=1/2$ and $D_1=\ln4$ (the restrictions
+have one variable and entropy~$0$); this is one of the examples compiled together with
+the Lean statements.
+
+\section{The drop as a path sum}\label{sec:path}
+
+\paragraph{Coefficient pairs.} Put $\ell(t)=t^2\ln|t|$ (with $\ell(0)=0$) and
+\[
+F(u)=\ell(u+1)+\ell(u-1)-2\ell(u)=(u+1)^2\ln|u+1|+(u-1)^2\ln|u-1|-2u^2\ln|u| .
+\]
+$F$ is even. Shmalo's kernel is $\Phi(a^2,b^2)=b^2F(|a/b|)$ for $b\ne0$.
+
+\begin{lemma}[Walsh pairing; {\cite[Lemma~5.2]{shmq}}]\label{lem:pair}
+Let $f:\{-1,1\}^n\to\{-1,1\}$ and $i\in[n]$. For $S\not\ni i$ put $a_S=\hf(S)$ and
+$b_S=\hf(S\cup\{i\})$. Then $f_{i\to\pm1}$ has the coefficient $a_S\pm b_S$ at~$S$,
+\[
+D_i(f)=\sum_{S\not\ni i,\ b_S\ne0}b_S^2\,F(|a_S/b_S|),\qquad I_i(f)=\sum_{S\not\ni i}b_S^2 .
+\]
+If $I_i(f)>0$, then $D_i/I_i$ is the mean of $F(|a_S/b_S|)$ under the probability
+weights $\mu(S)=b_S^2/I_i(f)$.
+\end{lemma}
+
+\begin{proof}
+$\chi_{S\cup\{i\}}=x_i\chi_S$, which gives the coefficients of the restrictions. The
+contribution of the pair $(S,S\cup\{i\})$ to $D_i$ is
+$-2\ell(a)-2\ell(b)+\ell(a+b)+\ell(a-b)$. If $b=0$ it vanishes. Otherwise write
+$a=bu$; since $\ell(bu)=b^2\ell(u)+u^2\ell(b)$, the terms with $\ell(b)$ have the
+factor $(u+1)^2+(u-1)^2-2u^2-2=0$, and what remains is $b^2F(u)=b^2F(|u|)$.
+\end{proof}
+
+\paragraph{The path.} Let $\varphi$ be read-once with function $f$, and let $i$ occur
+in~$\varphi$. Let $G_1,\dots,G_d$ be the gates on the path from the leaf of $x_i$ to
+the output, numbered upwards ($d=0$ if $\varphi$ is a literal), and let $\psi_j$ be the
+other input of $G_j$. The variable sets $B_j$ of the $\psi_j$ are pairwise disjoint and
+do not contain~$i$. Gate $G_j$ \emph{passes} if $\psi_j$ is true (for $\wedge$) or false
+(for $\vee$); then its output equals its input from below, and otherwise it outputs
+false (for $\wedge$) or true (for $\vee$). Let $p_j$ be the probability that $G_j$
+passes, $c_j=+1$ for $\wedge$ and $c_j=-1$ for $\vee$ (the value of the blocked output),
+$P_0=1$, $P_j=p_1\cdots p_j$, and
+\[
+v_0=0,\qquad v_j=v_{j-1}+c_j\bigl(P_j^{-1}-P_{j-1}^{-1}\bigr)\quad(\text{if }P_j>0).
+\]
+
+\begin{lemma}[influence]\label{lem:infl}
+$I_i(f)=P_d$. In particular $I_i(f)>0$ if and only if every $p_j>0$.
+\end{lemma}
+
+\begin{proof}
+For Boolean $f$, $I_i(f)$ is the probability that flipping $x_i$ changes $f(x)$ (from
+Parseval). Flipping $x_i$ changes the leaf, and the change reaches the output exactly
+when every gate on the path passes; these events depend on the disjoint blocks $B_j$ and
+are independent.
+\end{proof}
+
+\begin{lemma}[block law]\label{lem:block}
+Let $I_i(f)>0$ and let $S\subseteq[n]\setminus\{i\}$ be drawn with the weights $\mu$ of
+Lemma~\ref{lem:pair}. The events $S\cap B_j\ne\emptyset$ are independent
+and have probabilities $1-p_j$. Hence the probability that $j$ is the lowest index with
+$S\cap B_j\ne\emptyset$ is $P_{j-1}-P_j$, and the probability that $S$ meets no block is
+$P_d$.
+\end{lemma}
+
+\begin{lemma}[path sum; {cf.\ \cite[Lemma~4.4]{shmg}}]\label{lem:pathsum}
+Let $I_i(f)>0$ and $b_S\ne0$. If $j$ is the lowest index with $S\cap B_j\ne\emptyset$,
+then $|a_S/b_S|=|v_{j-1}-c_j/P_{j-1}|$; if $S$ meets no block, then
+$|a_S/b_S|=|v_d|$. Consequently
+\begin{equation}\label{eq:path}
+\frac{D_i(f)}{I_i(f)}=\sum_{j=1}^d\bigl(P_{j-1}-P_j\bigr)\,
+F\bigl(|v_{j-1}-c_j/P_{j-1}|\bigr)+P_d\,F(|v_d|).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Lemmas~\ref{lem:block} and~\ref{lem:pathsum}]
+Write the subformula at $G_j$ as a $\pm1$-valued function $f_j$ and the pass event as
+$Z_j\in\{0,1\}$. Then $f_j=c_j(1-Z_j)+Z_jf_{j-1}$, with $f_0=\pm x_i$. Unrolling,
+$f=\xi+x_i\eta$ with $\eta=\pm\prod_jZ_j$ and
+$\xi=\sum_jc_j(1-Z_j)\prod_{h>j}Z_h$, and $a_S=\hat\xi(S)$, $b_S=\hat\eta(S)$. A
+frequency $S\not\ni i$ with $b_S\ne0$ lies in $\bigcup_jB_j$; write $S_j=S\cap B_j$.
+Since the blocks are disjoint, $\hat\eta(S)=\pm\prod_j\hat Z_j(S_j)$, so under $\mu$ the
+parts $S_j$ are independent; $\sum_{T}\hat Z_j(T)^2=\mathbb E Z_j^2=p_j$ and
+$\hat Z_j(\emptyset)^2=p_j^2$, so $S_j=\emptyset$ with probability $p_j$. This is
+Lemma~\ref{lem:block}. Let $r$ be the lowest index with $S_r\ne\emptyset$. In $\xi$, the
+terms with $j>r$ vanish at $S$ (they do not depend on the variables in $B_r$, and
+$S_r\ne\emptyset$);
+a term $j<r$ has coefficient $c_j(1-p_j)\prod_{h>j}\hat Z_h(S_h)$, that is
+$c_j(1-p_j)/P_j=c_j(P_j^{-1}-P_{j-1}^{-1})$ times $\pm\hat\eta(S)$; and the term $j=r$
+has coefficient $-c_r\hat Z_r(S_r)\prod_{h>r}\hat Z_h(S_h)$, that is $-c_r/P_{r-1}$ times
+$\pm\hat\eta(S)$. Summing gives $\pm(v_{r-1}-c_r/P_{r-1})$; if no block is met, all
+terms contribute and the sum is $\pm v_d$. Inserting this into Lemma~\ref{lem:pair} and
+grouping by $r$ with Lemma~\ref{lem:block} gives~\eqref{eq:path}.
+\end{proof}
+
+\noindent The Lean proof establishes Lemma~\ref{lem:pathsum} by a recursion over the
+gates of the actual formula (the coefficient ratio of the child, shifted by the blocked
+value and divided by the pass probability), and Lemma~\ref{lem:block} by showing that
+prescribing for each block ``empty'', ``nonempty'' or nothing gives the factors $p_j$,
+$1-p_j$ and~$1$. Constant inputs are allowed: a gate with $p_j=1$ contributes a zero term,
+and $p_j=0$ means $I_i=0$.
+
+\paragraph{The staircase.} Put $\gamma_j=1/P_j$ and define points $(x_j,y_j)$ by
+$(x_0,y_0)=(0,0)$ and: at a $\wedge$ gate $x_j=x_{j-1}+\gamma_j-\gamma_{j-1}$,
+$y_j=y_{j-1}$; at a $\vee$ gate $y_j=y_{j-1}+\gamma_j-\gamma_{j-1}$, $x_j=x_{j-1}$. Then
+$x_j-y_j=v_j$ and $1+x_j+y_j=\gamma_j$, so the argument of $F$ in the $j$-th term
+of~\eqref{eq:path} is $1+2y_{j-1}$ at a $\wedge$ gate and $1+2x_{j-1}$ at a $\vee$ gate.
+With $g(t)=F(1+2t)$ the identity~\eqref{eq:path} reads
+\begin{equation}\label{eq:stair}
+\frac{D_i}{I_i}=\sum_{\wedge\text{ gates}}g(y_{j-1})\Bigl(\frac1{\gamma_{j-1}}-\frac1{\gamma_j}\Bigr)
++\sum_{\vee\text{ gates}}g(x_{j-1})\Bigl(\frac1{\gamma_{j-1}}-\frac1{\gamma_j}\Bigr)
++\frac{F(|x_d-y_d|)}{\gamma_d}.
+\end{equation}
+Each term of the sums is the integral of the form
+$\bigl(g(y)\,dx+g(x)\,dy\bigr)/(1+x+y)^2$ along the corresponding axis-parallel step.
+
+\section{The kernel}\label{sec:kernel}
+
+\begin{lemma}[kernel]\label{lem:kernel}
+$F$ is continuously differentiable on $\R$, with
+$F'(u)=2\bigl[(u+1)\ln|u+1|+(u-1)\ln|u-1|-2u\ln|u|\bigr]$, and
+$F''(u)=2\ln|1-u^{-2}|$ for $u\notin\{-1,0,1\}$. Moreover:
+\begin{enumerate}
+\item $F(0)=F'(0)=0$ and $F(1)=F'(1)=4\ln2$;
+\item $F'(u)>0$ for $u>0$; so $F$ is strictly increasing on $[0,\infty)$ and $F\ge0$ there;
+\item $F$ is strictly concave on $[1,\infty)$, so $g(t)=F(1+2t)$ is strictly
+increasing and strictly concave on $[0,\infty)$;
+\item $F(u)=u^2F(1/u)$ for $u>0$, and $F(u)/u\to0$ as $u\to\infty$;
+\item $F(u)/u$ is nonincreasing on $[1,\infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The derivatives are direct. For (2): for $u\ge1$, $F'(u)/2$ is a second difference of
+the strictly convex function $t\ln t$ on $[0,\infty)$ and is positive; for $0<u<1$ the
+three terms $(u+1)\ln(u+1)$, $(u-1)\ln(1-u)$ and $-2u\ln u$ of $F'(u)/2$ are positive. (3) holds because
+$F''<0$ on $(1,\infty)$. (4): Lemma~\ref{lem:pair} applied to the pairs $(1,u)$ and
+$(u,1)$ gives $F(u)=u^2F(1/u)$, and $F(1/u)u=\bigl(F(1/u)-F(0)\bigr)/(1/u)\to F'(0)=0$.
+(5): by concavity, $F'(u)\le F'(1)=F(1)$ and $F(1)\le F(u)+F'(u)(1-u)$ for $u\ge1$, so
+$uF'(u)-F(u)\le F'(u)-F(1)\le0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:upper}}\label{sec:upper}
+
+For $m\ge0$ put
+\[
+J(m)=\int_1^{1+2m}\frac{F(u)}{u^2}\,du,\qquad C(m)=J(m)+\frac{g(m)}{1+2m},
+\]
+and for $x,y\ge0$, with $m=\max(x,y)$,
+\[
+\Psi(x,y)=J(m)-g(m)\Bigl(\frac1{1+x+y}-\frac1{1+2m}\Bigr).
+\]
+$\Psi$ is symmetric, $\Psi(0,0)=0$, and $\Psi(m,m)=J(m)$: it is the integral along the
+diagonal up to the larger coordinate, minus the exact cost of the segment from $(x,y)$
+to the diagonal.
+
+\begin{lemma}[staircase potential]\label{lem:step}
+Let $y\ge0$ and $0\le x\le X$. Then
+\[
+\Psi(x,y)+g(y)\Bigl(\frac1{1+x+y}-\frac1{1+X+y}\Bigr)\le\Psi(X,y),
+\]
+and symmetrically for steps in~$y$.
+\end{lemma}
+
+\begin{proof}
+For $s\ge y$ put $R(s)=J(s)+g(s)/(1+2s)-\bigl(g(s)-g(y)\bigr)/(1+s+y)$. A short
+computation in the two cases $x\ge y$ and $x<y$ gives
+$\Psi(x,y)+g(y)/(1+x+y)=R(\max(x,y))$, so the claim is $R(\max(x,y))\le R(\max(X,y))$.
+Since $J'(s)=2g(s)/(1+2s)^2$,
+\begin{align*}
+R'(s)&=\frac{g(s)-g(y)}{(1+s+y)^2}-g'(s)\Bigl(\frac1{1+s+y}-\frac1{1+2s}\Bigr)\\
+&\ge g'(s)(s-y)\Bigl(\frac1{(1+s+y)^2}-\frac1{(1+s+y)(1+2s)}\Bigr)\ge0
+\end{align*}
+for $s\ge y$, by the concavity of $g$ ($g(s)-g(y)\ge g'(s)(s-y)$), $g'\ge0$ and
+$1/(1+s+y)-1/(1+2s)=(s-y)/\bigl((1+s+y)(1+2s)\bigr)$. So $R$ is nondecreasing on
+$[y,\infty)$.
+\end{proof}
+
+\begin{lemma}[cutoff]\label{lem:cutoff}
+$C$ is nondecreasing on $[0,\infty)$, $C(0)=4\ln2$, and for $0<t\le1$ and
+$m=(1/t-1)/2$,
+\[
+C(m)=\frac{\pi^2}2+\frac{2L(t)}t-4R(t),\qquad
+L(t)=(1+t)\ln(1+t)+(1-t)\ln(1-t),\quad R(t)=\sum_{k\ge0}\frac{t^{2k+1}}{(2k+1)^2}.
+\]
+Hence $C(m)\to\pi^2/2$ as $m\to\infty$, and also $J(m)\to\pi^2/2$.
+\end{lemma}
+
+\begin{proof}
+$C'(m)=g'(m)/(1+2m)\ge0$. For $0<t<1$, $F'(1/t)=2L(t)/t$, and differentiation shows
+that $B(t)=C\bigl((1/t-1)/2\bigr)-2L(t)/t+4R(t)$ has derivative $0$ on $(0,1)$ (using
+$R'(t)=\bigl(\ln(1+t)-\ln(1-t)\bigr)/(2t)$). $B$ is continuous on $(0,1]$, so
+$B(t)=B(1)=C(0)-2L(1)+4R(1)=4\ln2-4\ln2+\pi^2/2$, where $R(1)=\sum_k(2k+1)^{-2}=\pi^2/8$
+is obtained from $\sum_kk^{-2}=\pi^2/6$ by separating even and odd terms. As
+$t\to0^+$, $L(t)/t\to L'(0)=0$ and $R(t)\to0$. Finally $J(m)=C(m)-g(m)/(1+2m)$ and
+$g(m)/(1+2m)=F(u)/u$ with $u=1+2m\to\infty$, which tends to $0$ by
+Lemma~\ref{lem:kernel}(4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+By Lemma~\ref{lem:infl}, $P_d=I_i>0$. Along the staircase, by induction over the gates
+with Lemma~\ref{lem:step}, the sums in~\eqref{eq:stair} up to gate $j$ are at most
+$\Psi(x_j,y_j)$. With $m=\max(x_d,y_d)$ and $1+x_d+y_d=1/P_d$, the two sums are
+therefore at most $J(m)-g(m)\bigl(P_d-1/(1+2m)\bigr)$. For the terminal term,
+$|x_d-y_d|\le m<1+2m$, so $F(|x_d-y_d|)<g(m)$ by Lemma~\ref{lem:kernel}(2), and
+$P_dF(|x_d-y_d|)<P_d\,g(m)$. Adding,
+\[
+\frac{D_i}{I_i}<J(m)+\frac{g(m)}{1+2m}=C(m)\le\frac{\pi^2}2
+\]
+by Lemma~\ref{lem:cutoff}. The strict inequality comes only from the terminal term.
+\end{proof}
+
+\noindent In Shmalo's proof of \cite[Theorem~4.3]{shmg} the potential is
+$\Theta(\alpha,\beta)=\psi(m)\bigl[1/\gamma-1/(1+2m)\bigr]+\int_m^\infty2\psi(t)(1+2t)^{-2}dt$
+(written for $\alpha\ge\beta$, with his erasure kernel in~$\psi$); with $F$ in place of
+his kernel, $\Psi=J(\infty)-\Theta$, and our use of the finite cutoff $C(m)$ replaces his
+estimate of the tail integral.
+
+\section{Proof of Theorem~\ref{thm:sharp}}\label{sec:sharp}
+
+For $r>1$ and $d\in\N$ let
+\[
+S_r(d)=\sum_{j=0}^{d-1}F(r^j)\bigl(r^{-j}-r^{-j-1}\bigr).
+\]
+
+\begin{lemma}[geometric cells]\label{lem:cells}
+For $r\ge1$ and $d\in\N$, $\int_1^{r^d}F(u)u^{-2}\,du\le r\,S_r(d)$.
+\end{lemma}
+
+\begin{proof}
+On a cell $[a,ar]$ with $a\ge1$, Lemma~\ref{lem:kernel}(5) gives
+$F(u)/u^2\le (F(a)/a)/u$, so the integral over the cell is at most
+$(F(a)/a)\ln r\le(F(a)/a)(r-1)=r\,F(a)\bigl(a^{-1}-(ar)^{-1}\bigr)$. Sum over
+$a=r^j$, $0\le j<d$.
+\end{proof}
+
+\begin{lemma}[oriented paths]\label{lem:oriented}
+Let $r>1$. If every gate on the path has pass probability $p_j=1/r$ and
+$c_j\,v_{j-1}\le0$ for every $j$, then $P_j=r^{-j}$ and $D_i/I_i\ge S_r(d)$.
+\end{lemma}
+
+\begin{proof}
+If $c_jv_{j-1}\le0$, then $v_{j-1}$ and $-c_j/P_{j-1}$ do not have opposite signs, so
+$|v_{j-1}-c_j/P_{j-1}|\ge1/P_{j-1}=r^{j-1}$. As $F$ is increasing on $[0,\infty)$, the
+$j$-th term of~\eqref{eq:path} is at least $F(r^{j-1})(r^{-(j-1)}-r^{-j})$, and the
+terminal term is nonnegative.
+\end{proof}
+
+\begin{lemma}[construction]\label{lem:construct}
+Let $\nu\ge1$, $d\ge0$, $q=1-2^{-\nu}$, and take the variables $x_0$ and $d$ disjoint
+blocks $B_1,\dots,B_d$ of $\nu$ further variables ($n=d\nu+1$). Put $\varphi_0=x_0$ and,
+for $j=1,\dots,d$, with $v_{j-1}$ computed from the gates below,
+\[
+\varphi_j=\varphi_{j-1}\wedge\bigvee_{b\in B_j}x_b\ \ \text{if } v_{j-1}\le0,\qquad
+\varphi_j=\varphi_{j-1}\vee\bigwedge_{b\in B_j}\neg x_b\ \ \text{otherwise}.
+\]
+Then $\varphi_d$ is read-once, every gate on the path of $x_0$ has pass probability $q$,
+$c_jv_{j-1}\le0$ for all $j$, and $I_0=q^d$.
+\end{lemma}
+
+\begin{proof}
+A $\wedge$ gate passes when its OR input is true and a $\vee$ gate passes when its AND
+input is false; both fail only when all $x_b$, $b\in B_j$, equal $1$, which has
+probability $2^{-\nu}$. The sign rule gives $c_j=+1$ when $v_{j-1}\le0$ and $c_j=-1$
+otherwise. Lemma~\ref{lem:infl} gives $I_0=q^d$.
+\end{proof}
+
+\noindent In Lean the sibling formulas end with a constant (an OR chain ends with
+\emph{false}, an AND chain with \emph{true}). The sign rule produces the alternation
+$\wedge,\vee,\wedge,\dots$ of Shmalo's construction, since $v_1=r-1>0$ and the
+increments of $\gamma_j$ increase. The example in the Lean check file has $\nu=3$ and
+$d=4$: $13$ variables and $I_0=(7/8)^4=2401/4096$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Let $c<\pi^2/2$. As $\nu\to\infty$, $r=1/q=(1-2^{-\nu})^{-1}\to1$, so there is
+$\nu\ge1$ with $rc<\pi^2/2$ (also for $c\le0$). By Lemma~\ref{lem:cutoff},
+$\int_1^TF(u)u^{-2}du=J((T-1)/2)\to\pi^2/2$ as $T\to\infty$, so there is $d$ with
+$\int_1^{r^d}F(u)u^{-2}du>rc$, and then $S_r(d)>c$ by Lemma~\ref{lem:cells}. The formula
+of Lemma~\ref{lem:construct} has $I_0=q^d>0$ and, by Lemma~\ref{lem:oriented},
+$D_0/I_0\ge S_r(d)>c$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sup}]
+By Theorem~\ref{thm:upper} every ratio is less than $\pi^2/2$, which is therefore an
+upper bound that is not attained; by Theorem~\ref{thm:sharp} no smaller number is an
+upper bound.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[the route of the written proof]\label{rem:route}
+The written proof from which the formalization started (prepared by Codex and reviewed
+before the statements were frozen; see the end of the paper) takes two different
+routes. For the upper bound it uses Green's theorem: the form
+$\omega=\bigl(g(y)\,dx+g(x)\,dy\bigr)/(1+x+y)^2$ has the curl
+$\bigl[\gamma(g'(x)-g'(y))-2(g(x)-g(y))\bigr]/\gamma^3$ with $\gamma=1+x+y$, which is
+$\le0$ for $x\ge y$ and $\ge0$ for $x\le y$, so between consecutive contacts with the
+diagonal the staircase integral is at most the integral along the diagonal chord; the
+terminal term is bounded by continuing the path to the diagonal and along it to
+infinity, which gives $D_i/I_i<\int_1^\infty F(u)u^{-2}du$, evaluated as
+$4\ln2+2\sum_{k\ge1}1/\bigl(k(2k-1)^2\bigr)=\pi^2/2$ from the series of $F'$ on
+$(1,\infty)$. For the lower bound it fixes $T>1$, takes the alternating formulas with
+$q=1-2^{-\nu}$ up to the depth $d=\lfloor\ln T/\ln(1/q)\rfloor$, shows that the sums
+converge to $\int_1^TF(u)u^{-2}du$ as $\nu\to\infty$ (the mesh and the imbalance
+$|x-y|$ tend to zero), and then lets $T\to\infty$. The curl and its sign are also proved
+in Lean, but the Lean proof of Theorem~\ref{thm:upper} uses the potential of
+Lemma~\ref{lem:step} instead, and that of Theorem~\ref{thm:sharp} uses
+Lemmas~\ref{lem:cells} and~\ref{lem:oriented}, which avoid a limit of Riemann sums.
+The written proof was approved by its reviewer, and the Lean proofs by the final
+reviewers.
+\end{remark}
+
+\begin{remark}[repeated variables]\label{rem:overlap}
+Read-once is used in Lemmas~\ref{lem:infl}--\ref{lem:pathsum}. For
+$(x\wedge y)\wedge(y\vee z)$ the two gates on the path of $x$ pass with probabilities
+$1/2$ and $3/4$, but $I_x=1/2$, not $3/8$, because the pass event of the lower gate implies
+that of the upper one. The argument does not apply to formulas that read a variable twice.
+\end{remark}
+
+\begin{remark}[computer checks]\label{rem:checks}
+These are checks, not proofs. Codex compared~\eqref{eq:path} with a direct Walsh
+transform for $341$ formulas with at most $9$ variables, exactly, as rational
+combinations of logarithms of primes. The reviewer of the written proof checked
+Lemma~\ref{lem:pair} on $400$ random read-once formulas with up to $12$ variables
+($2{,}526$ coordinates, to within $7\cdot10^{-14}$) and~\eqref{eq:path}, with the pass
+probabilities of the actual sibling formulas, on $2{,}077$ coordinates (to within
+$2\cdot10^{-12}$); the largest ratio found from truth tables was $4.546$. The final
+reviewer of Theorem~\ref{thm:upper} computed, by truth tables, $14{,}659$ pairs of a
+formula and a coordinate of positive influence, from $3{,}000$ random read-once formulas
+with at most $11$ variables (with negated literals and constants), with largest ratio
+$4.66879$, and a hill-climbing
+search over paths found at most $4.8434$; the final reviewer of
+Theorem~\ref{thm:sharp} rebuilt the formulas of Lemma~\ref{lem:construct} from the Lean
+file, confirmed $I_0=q^d$ exactly by truth tables for $15$ pairs $(\nu,d)$ with up to
+$15$ variables, and found the ratio $4.93090$ for $\nu=6$, $d=512$. While writing this
+paper, Claude Code compared~\eqref{eq:path} with truth tables on $150$ further random
+formulas with at most $9$ variables (largest difference $2.5\cdot10^{-13}$) and
+recomputed the $13$-variable example ($D_0/I_0=1.39003\ldots$) and the value $4.93090$
+for $\nu=6$, $d=512$ (a formula with $3{,}073$ variables, from~\eqref{eq:path}). No ratio
+above $\pi^2/2$ was found.
+\end{remark}
+
+{\sloppy
+\section{Formal verification}\label{sec:lean}
+
+Theorems~\ref{thm:upper} and~\ref{thm:sharp} are formally verified in Lean~4 (version
+4.34.1) with Mathlib~\cite{mathlib} (commit \texttt{d13f23b7}), as the statements
+\texttt{StrictUpper} and \texttt{SharpFromBelow} in the namespace
+\texttt{Fei.ReadOnceDrop}; Corollary~\ref{cor:sup} is the theorem
+\texttt{exact\_supremum}. The $12$ files ($2{,}304$ lines) are in
+version~\repoversion{} of the repository~\cite{repo}, directory
+\nolinkurl{lean/Research/TaskV/FEIReadOnce/}. Records of the freezing and of the checks
+are in the folder \nolinkurl{certificates/fei-read-once-drop/lean-package}. The statement
+file imports the statement file \texttt{Challenge.lean} of Paper~30~\cite{p30}, which is
+the unchanged repository file \nolinkurl{lean/Research/TaskV/FEI/Challenge.lean}.
+
+\paragraph{The statements.} The five definitions used from that file of
+Paper~30, and the statement file \texttt{Challenge.lean} of this paper, in ASCII
+transliteration (the \texttt{import}, \texttt{namespace}, \texttt{open} and
+\texttt{end} lines, comments and blank lines are omitted; the files use Unicode:
+\texttt{Nat} and \texttt{Real} stand for $\N$ and $\R$, \texttt{->},
+\texttt{forall}, \texttt{exists}, \texttt{in}, \texttt{notin}, \texttt{/\char`\\},
+\texttt{union}, \texttt{sum} and \texttt{prod} for $\to$, $\forall$, $\exists$, $\in$,
+$\notin$, $\wedge$, $\cup$, $\sum$ and $\prod$, and \texttt{\{\}} for $\varnothing$; the
+line break in \texttt{drop} is ours):
+{\footnotesize
+\begin{verbatim}
+-- from Fei/Challenge.lean (Paper 30)
+abbrev Cube (n : Nat) := Finset (Fin n)
+noncomputable def value {n : Nat} (f : Cube n -> Bool) (x : Cube n) : Real :=
+  if f x then -1 else 1
+noncomputable def character {n : Nat} (s x : Cube n) : Real :=
+  prod i in x, if i in s then (-1 : Real) else 1
+noncomputable def coeff {n : Nat} (f : Cube n -> Bool) (s : Cube n) : Real :=
+  (sum x : Cube n, value f x * character s x) / 2 ^ n
+noncomputable def mass {n : Nat} (f : Cube n -> Bool) (s : Cube n) := (coeff f s) ^ 2
+-- ReadOnceDrop/Challenge.lean
+inductive Formula (n : Nat) where
+  | const (b : Bool)
+  | lit (i : Fin n) (negated : Bool)
+  | conj (left right : Formula n)
+  | disj (left right : Formula n)
+  deriving DecidableEq
+def Formula.vars {n : Nat} : Formula n -> Finset (Fin n)
+  | .const _ => {}
+  | .lit i _ => {i}
+  | .conj a b | .disj a b => a.vars union b.vars
+def Formula.ReadOnce {n : Nat} : Formula n -> Prop
+  | .const _ | .lit _ _ => True
+  | .conj a b | .disj a b => a.ReadOnce /\ b.ReadOnce /\ Disjoint a.vars b.vars
+def Formula.eval {n : Nat} (a : Formula n) (x : Cube n) : Bool :=
+  match a with
+  | .const b => b
+  | .lit i negated => if negated then decide (i notin x) else decide (i in x)
+  | .conj u v => u.eval x && v.eval x
+  | .disj u v => u.eval x || v.eval x
+noncomputable def entropyNatLog {n : Nat} (f : Cube n -> Bool) : Real :=
+  sum s : Cube n, -(mass f s * Real.log (mass f s))
+def fixCoord {n : Nat} (f : Cube (n+1) -> Bool) (i : Fin (n+1))
+    (negative : Bool) (x : Cube n) : Bool :=
+  let rest := x.map i.succAboveEmb
+  f (if negative then insert i rest else rest)
+noncomputable def influenceAt {n : Nat} (f : Cube n -> Bool) (i : Fin n) : Real :=
+  sum s : Cube n, if i in s then mass f s else 0
+noncomputable def drop {n : Nat} (f : Cube (n+1) -> Bool) (i : Fin (n+1)) : Real :=
+  entropyNatLog f -
+    (entropyNatLog (fixCoord f i false) + entropyNatLog (fixCoord f i true)) / 2
+def StrictUpper : Prop :=
+  forall (n : Nat) (a : Formula (n+1)) (i : Fin (n+1)),
+    a.ReadOnce -> 0 < influenceAt a.eval i ->
+    drop a.eval i < (Real.pi ^ 2 / 2) * influenceAt a.eval i
+def SharpFromBelow : Prop :=
+  forall c : Real, c < Real.pi ^ 2 / 2 ->
+    exists (n : Nat) (a : Formula (n+1)) (i : Fin (n+1)),
+      a.ReadOnce /\ 0 < influenceAt a.eval i /\ c * influenceAt a.eval i < drop a.eval i
+\end{verbatim}}
+
+\noindent A point of \texttt{Cube n} is the set of its coordinates equal to $-1$, and
+\texttt{value} maps \emph{true} to $-1$; \texttt{character s x} is
+$(-1)^{|s\cap x|}=\chi_s(x)$, \texttt{coeff} is $\hf(s)$ and \texttt{mass} its
+square. \texttt{Formula} and \texttt{ReadOnce} are Definition~\ref{def:formula}; a
+literal \texttt{lit i false} is true at $x$ when $i\in x$, that is $x_i=-1$.
+\texttt{entropyNatLog} sums over all frequencies with Mathlib's natural logarithm,
+for which $\log0=0$, so zero masses contribute~$0$. \texttt{fixCoord f i negative}
+is the restriction to $x_i=-1$ (if \texttt{negative}) or $x_i=1$, with the remaining
+coordinates in their order (\texttt{succAboveEmb} is the order-preserving embedding
+that skips~$i$). \texttt{influenceAt} and \texttt{drop} are $I_i$ and~$D_i$. Working
+in dimension $n+1$ covers every $n\ge1$. With $I_i>0$, \texttt{StrictUpper} is
+Theorem~\ref{thm:upper} and \texttt{SharpFromBelow} is Theorem~\ref{thm:sharp}; the
+real $c$ is unrestricted and the witness may depend on it. The statement file comes
+with a file \texttt{Semantics.lean} of nine examples compiled with it: the accepted and
+rejected read-once conditions, the evaluation of a negated literal, four values of
+\texttt{fixCoord} (two of them at a middle coordinate, which test the re-indexing), and the
+two-variable AND with masses $1/4$, $I=1/2$ and $D=\ln4$, which separates the natural
+from the binary logarithm.
+
+\paragraph{Review and freezing.} The statement files were written on 27 November 2026
+(file times 01:02--01:04~UTC) and compiled with no diagnostics (01:04--01:05~UTC). A Claude
+Code agent that had not written them compared them with Shmalo's question and
+definitions and approved them (review dated 02:24~UTC); its two advisory notes were
+that the strict inequality in \texttt{StrictUpper} is stronger than the question
+requires (so the result must be reported as including non-attainment), and that the
+freeze record should also pin the source of the imported file. The statements were
+frozen at 02:44:15~UTC by recording the SHA-256 hashes of \texttt{Challenge.lean}
+(\texttt{d842aa5b\ldots}), of \texttt{Semantics.lean} (\texttt{33342a3b\ldots}), of the
+imported \texttt{Fei/Challenge.lean} (\texttt{b277a582\ldots}) and its compiled file,
+and of the written proofs, the reviews and the compilation receipts. According to the
+file times, every proof file was created after the freeze (the earliest,
+\texttt{WalshPair.lean}, at 02:54:37~UTC). The statement files were not changed
+afterwards; the final reviewers recomputed their hashes, and so did Claude Code while
+writing this paper.
+
+\paragraph{The proofs.} The check file \texttt{CheckSharp.lean} contains, apart from
+the \texttt{import} and \texttt{namespace} lines, an example and \texttt{\#print}
+commands,
+{\footnotesize
+\begin{verbatim}
+theorem check_upper : StrictUpper := strictUpper
+theorem check_lower : SharpFromBelow := sharpFromBelow
+def attainableRatios : Set Real := {x | exists (n : Nat) (a : Formula (n+1)) (i : Fin (n+1)),
+  a.ReadOnce /\ 0 < influenceAt a.eval i /\ x = drop a.eval i / influenceAt a.eval i}
+theorem exact_supremum : IsLUB attainableRatios (Real.pi^2/2) /\
+    Real.pi^2/2 notin attainableRatios := by ...
+\end{verbatim}}
+\noindent where the proof of \texttt{exact\_supremum} (nine lines) uses only
+\texttt{check\_upper} and \texttt{check\_lower}. The set \texttt{attainableRatios}
+and the theorem \texttt{exact\_supremum} were written after the freeze and are not
+frozen; the formal content of Corollary~\ref{cor:sup} is the frozen pair together with
+this short derivation. The example states that a formula on $13$ variables has
+\texttt{influenceAt} $(7/8)^4$ at coordinate~$0$ and satisfies the hypotheses of
+Lemma~\ref{lem:oriented}. An earlier check file \texttt{CheckStrictUpper.lean}, with
+\texttt{theorem check\_strictUpper : StrictUpper := strictUpper}, was used for the
+earlier of the two acceptances below; it is not part of the repository. Table~\ref{tab:lean} lists the Lean counterparts of
+the steps (names in the namespace \texttt{Fei.ReadOnceDrop}; file names in parentheses,
+without \texttt{.lean}; names marked $^*$ are \texttt{private}).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.69\textwidth}@{}}
+\hline
+Step of the written proof & Lean (file) \\
+\hline
+Lemma~\ref{lem:pair} & \texttt{coeff\_fixCoord\_pair}, \texttt{pair\_charge},
+\texttt{drop\_eq\_sum\_kernel}, \texttt{normalized\_drop} (\texttt{WalshPair}) \\
+Lemma~\ref{lem:infl} & \texttt{walsh\_inner}, \texttt{influenceAt\_eq\_pivotal},
+\texttt{influenceAt\_gate}, \texttt{influenceAt\_path\_prod} (\texttt{GateInfluence}) \\
+Lemma~\ref{lem:block} & \texttt{path\_event\_mass}, \texttt{first\_hit\_probability},
+\texttt{all\_empty\_probability} (\texttt{BlockMass}) \\
+Lemma~\ref{lem:pathsum} & \texttt{gate\_mode\_ratio}, \texttt{first\_hit\_ratio},
+\texttt{no\_hit\_ratio}, \texttt{normalized\_drop\_path\_sum} (\texttt{PathDrop}) \\
+Lemma~\ref{lem:kernel}(1)--(3) & \texttt{kernelSlope\_one}, \texttt{kernelSlope\_pos},
+\texttt{dropKernel\_strictMono}, \texttt{dropKernel\_strictConcave},
+\texttt{pathKernel\_strictConcave}, \texttt{terminal\_kernel\_lt}
+(\texttt{KernelShape}) \\
+Lemma~\ref{lem:kernel}(4)--(5) & \texttt{dropKernel\_reciprocal},
+\texttt{terminal\_charge\_limit}, \texttt{kernel\_ratio\_antitone}
+(\texttt{LowerApproximation}) \\
+Lemma~\ref{lem:step} and the induction & \texttt{horizontal\_step},
+\texttt{vertical\_step}, \texttt{staircase\_induction}$^*$,
+\texttt{closed\_staircase\_le}, \texttt{normalized\_drop\_lt\_diagonal\_cutoff}
+(\texttt{Staircase}) \\
+Lemma~\ref{lem:cutoff} & \texttt{diagonalCutoff\_mono},
+\texttt{strictUpper\_of\_diagonalCutoff\_limit} (\texttt{Staircase});
+\texttt{oddPrimitive\_one}, \texttt{cutoff\_reciprocal},
+\texttt{diagonalCutoff\_limit} (\texttt{CutoffLimit});
+\texttt{diagonalIntegral\_limit} (\texttt{LowerApproximation}) \\
+Theorem~\ref{thm:upper} & \texttt{strictUpper} (\texttt{CutoffLimit}),
+\texttt{check\_upper} (\texttt{CheckSharp}) \\
+\hline
+Lemma~\ref{lem:cells} & \texttt{geometricLowerSum\_bound},
+\texttt{exists\_dyadic\_lower\_sum} (\texttt{LowerApproximation}) \\
+Lemma~\ref{lem:oriented} & \texttt{LowerGridPath}, \texttt{lowerGridPath\_bound},
+\texttt{sharpFromBelow\_of\_lowerGridPaths} (\texttt{LowerApproximation}) \\
+Lemma~\ref{lem:construct} & \texttt{exists\_sibling}$^*$,
+\texttt{sibling\_probability}$^*$, \texttt{realize\_pool}$^*$,
+\texttt{realize\_lower\_grid} (\texttt{Realize}) \\
+Theorem~\ref{thm:sharp} & \texttt{sharpFromBelow} (\texttt{Realize}),
+\texttt{check\_lower} (\texttt{CheckSharp}) \\
+Corollary~\ref{cor:sup} & \texttt{exact\_supremum} (\texttt{CheckSharp}) \\
+\hline
+\end{tabular}
+\caption{Lean counterparts of the steps of the proofs. Lemma~\ref{lem:kernel}(4)--(5)
+and the limit of $J$ are used only for Theorem~\ref{thm:sharp}.}
+\label{tab:lean}
+\end{table}
+
+\noindent The construction is built by recursion on $d$ from the constructors of the
+frozen type \texttt{Formula}; the same induction proves that the formula is read-once,
+that its variable set is $\{0\}$ plus the pool of block variables, that the influence
+of coordinate $0$ is exactly $(1-2^{-\nu})^d$, and that the actual list of sibling
+blocks of the formula has length $d$ and satisfies the hypotheses of
+Lemma~\ref{lem:oriented}. The module \texttt{KernelShape} also contains the curl of
+Remark~\ref{rem:route} and its sign (\texttt{pathCurl\_eq}, \texttt{pathCurl\_sign}),
+which the proofs do not use. The axioms of \texttt{check\_upper},
+\texttt{check\_lower} and \texttt{exact\_supremum} are exactly \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. No project file in the import closure of the check file (the imported file of
+Paper~30, the statement file, the nine proof modules and the check file itself) uses \texttt{sorry}, \texttt{native\_\allowbreak decide},
+\texttt{bv\_\allowbreak decide}, the tactic \texttt{decide}, an \texttt{axiom}
+declaration or \texttt{set\_option} (the Boolean function \texttt{decide} occurs in the
+definition of \texttt{eval} and in the construction); the tactic \texttt{decide} occurs
+only in \texttt{Semantics.lean}, which the check file does not import.
+
+\paragraph{Checks.} Both acceptances were run on the author's Mac on 27 November 2026,
+each in two new empty directories one after the other, with the pinned toolchain,
+building every local module from source with warnings treated as errors
+(\texttt{lake --old --no-cache --wfail}), replaying the modules with
+\texttt{leanchecker}, and auditing the axioms. For Theorem~\ref{thm:upper} ($12$
+modules, with \texttt{CheckStrictUpper}; $29$ commands per directory, each module built
+and replayed separately; $8$ audited theorems) the directories ran from 18:50:33 to 19:00:55 and from 19:00:55
+to 19:09:23~UTC; an attempt started at 18:50:14~UTC failed at its lowest module, whose
+\texttt{import Mathlib} could not be resolved because its Lake configuration did not make
+Mathlib available (exit code~$1$), and was kept on record. For both theorems together ($14$ modules: the imported file of
+Paper~30, the statement and example files, the nine proof modules, \texttt{CheckSharp}
+and a root module) the directories ran from 20:38:37 to 20:42:19 and from 20:42:19 to
+20:46:17~UTC; each built \texttt{KernelShape}, \texttt{Semantics}, the check file and the root
+module, ran one
+\texttt{leanchecker} pass that replayed all $14$ modules (its output is exactly one
+\texttt{replaying} line per module), and audited the axioms of $10$ theorems, among
+them \texttt{strictUpper}, \texttt{sharpFromBelow}, \texttt{check\_upper},
+\texttt{check\_lower} and \texttt{exact\_supremum}. All commands ended with exit
+code~$0$, the two directories of each acceptance produced identical \texttt{.olean}
+files, every audited theorem uses only the three axioms above, and the largest memory
+use of a single step was $6.0$~GB. Intermediate results had been compiled and replayed
+with \texttt{leanchecker} after each round of the development, reusing earlier checked
+modules by hash; these receipts are kept on record. The final reviewers (see the next
+section) recomputed the hashes, checked the receipts and read the build logs; they did
+not recompile the files. Mathlib and its dependencies were taken from a shared prebuilt
+cache at the pinned commits and were not rechecked (\texttt{leanchecker} was run without
+\texttt{--fresh}); the replays cover the project modules. In the repository the files
+have module names under \texttt{Research.TaskV.FEIReadOnce}, keep the namespace
+\texttt{Fei.ReadOnceDrop}, and differ from the checked files only in their
+\texttt{import} lines (for example, \texttt{Fei.Challenge} becomes
+\texttt{Research.TaskV.FEI.Challenge} in \texttt{Challenge.lean}, and
+\texttt{ReadOnceDrop.Challenge} becomes \texttt{Research.TaskV.FEIReadOnce.Challenge}
+in \texttt{Semantics.lean}), so their hashes differ from the frozen hashes given above;
+the freeze record, the pins and the acceptance logs are in the archive
+\texttt{codex-acceptance-logs.tar.gz} of the certificate package. The imported file of
+Paper~30 is the repository file
+\texttt{lean/Research/TaskV/FEI/Challenge.lean}, byte-identical to the frozen copy.
+The root module of the checked package is not part of the repository.
+These $12$ repository files, together with their dependency
+\texttt{Research.TaskV.FEI.Challenge}, were compiled module by module and replayed with
+\texttt{leanchecker} again in two new empty directories on the author's Mac (28 November
+2026, 18:33--18:41~UTC), with no warnings and identical \texttt{.olean} files;
+\texttt{check\_upper}, \texttt{check\_lower} and \texttt{exact\_supremum} use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+In the whole-project rebuild of version~\repoversion{} of the repository (on the author's Windows computer, in one pass from 28 to 29 November 2026), these files were compiled and replayed with \texttt{leanchecker} again together with the rest of the project; no module needed a second attempt (details in the repository). The formalization has not been checked with comparator or with an
+independent kernel.
+
+\par}
+
+\section*{How this paper was produced}
+This work was carried out on 21 November and from 27 to 29 November 2026 (UTC), and the paper was written on 27 November and revised on 28 and 29 November, in a workflow directed by the author, using OpenAI Codex with the model
+GPT-6.2-Astra (reasoning level ultra) and Anthropic Claude Code with the model Claude
+Opus~5.5. The author asked for a new search for harder problems, and Claude Code passed
+this request to Codex at 03:19~UTC on 21 November (file time); Codex's report (03:35~UTC)
+included a note on the FEI conjecture. The author then asked that Codex continue on the
+FEI conjecture, together with two other problems, and Claude Code started a Codex
+session for this at 03:53~UTC; its task allowed partial results to go on to a frozen
+statement and a Lean proof once a complete written proof had been approved by an agent
+that had not derived it. The results of Paper~30~\cite{p30} came from the same
+session. In its search for prior work this session read Shmalo's
+repository~\cite{shmq} (03:58~UTC). From 05:03~UTC on 21 November Codex worked in a
+queue, one task at a time, each round started by Claude Code and ended at a recorded
+intermediate result. In the round started at 17:31~UTC on 21 November, Codex turned to
+Shmalo's question and, according to the file times, wrote the proof between 17:34 and
+17:38~UTC and checked the path identity on $341$ formulas (17:35~UTC). In the rounds
+of 27 November, started at 01:00, 02:41, 02:53, 03:55, 04:29, 05:03, 05:46, 18:17,
+18:45, 19:32 and 20:35~UTC (the time stamps of Claude Code's instructions in the
+session logs), Codex wrote and compiled the statements (01:04--01:05~UTC), revised the written
+proof according to the review and froze the statements (02:44~UTC), and proved in Lean
+the Walsh pairing (02:57), the influence as a path product (03:59), the block law
+(04:35), the path sum (05:08), the properties of the kernel (05:49), the staircase bound
+(18:22), the limit of the cutoff and Theorem~\ref{thm:upper} with its acceptance
+(19:09), the reduction of Theorem~\ref{thm:sharp} to the construction (19:44) and the
+construction with the joint acceptance (20:46~UTC). The Lean proofs follow the written
+proof except where Remark~\ref{rem:route} says otherwise.
+
+Between the rounds of 01:00 and 02:41~UTC on 27 November, Claude Code started two
+Claude Code agents (model Claude Opus~5.5) that had written none of the files: one
+reviewed the written proof (02:22--02:26~UTC; it re-derived every step and checked the
+path identity and the bound numerically, Remark~\ref{rem:checks}), the other the
+statements (Section~\ref{sec:lean}); both approved, and Codex incorporated the editorial remarks on the written proof in a
+revised version before the freeze (the approval refers to the original version). The final reviews were done by Claude Code
+agents (model Claude Opus~5.5) that had written none of the files: for
+Theorem~\ref{thm:upper} (review dated 19:29~UTC on 27 November) and for
+Theorem~\ref{thm:sharp}, the joint check and \texttt{exact\_supremum} (review dated
+21:12~UTC). They read the statements, the
+written proofs and the proof files, recomputed the hashes, checked the receipts, and
+tested the statements and the construction with programs of their own
+(Remark~\ref{rem:checks}). Both decisions were PASS, with no blocking remarks; their
+advisory notes (that the Lean proofs take other routes than the written proof, that
+\texttt{exact\_supremum} is not a frozen statement, that \texttt{leanchecker} trusted
+the prebuilt Mathlib files, and the scope of the result) are taken into account here.
+A further Claude Code agent searched for prior work (21:13--21:29~UTC). Claude Code
+(Claude Opus~5.5) checked the sources, ran the additional computations reported in
+Remark~\ref{rem:checks}, and wrote this text from Codex's manuscripts, the reviews and
+the Lean files. An independent Claude Code agent (model Claude Opus~5.5) that had written none of the files reviewed this paper, and two others reviewed the release (the second only the parts written after the rebuild of the whole project); their corrections were applied. Throughout, ``we'' refers to this workflow; the reading
+and searching described in the paper were done by the agents. Codex searched for prior
+work on 21 November (17:33--17:36~UTC: web searches, the two repositories of Shmalo and
+an index of AI-assisted preprints, with two failed Zenodo searches), on 27 November
+before the freeze (01:01--01:04 and 02:42~UTC: the current versions of both of Shmalo's
+manuscripts, six months of the arXiv, and public problem lists), and again in each
+round. The reviewer of the written proof searched the arXiv, the web and Shmalo's
+repositories. On 27 November (21:13--21:29~UTC) a Claude Code agent listed Shmalo's
+$261$ public repositories, cloned $20$ of them and searched their files and histories, and queried Zenodo, the arXiv, the aiXiv index, GitHub
+(issues, commits, code and repositories, and the file trees of several repositories of
+AI-assisted mathematics), Semantic Scholar, OpenAlex and scite; some GitHub searches hit
+rate limits (most were repeated), and code searches that returned nothing were not taken as
+evidence. While writing this paper (21:34 and 21:41~UTC), Claude Code checked that
+Shmalo's repositories cited here were unchanged and that no newer repository of his
+concerns the question. Up to 27~November 2026 these searches found no earlier statement or proof
+that $\pi^2/2$ is the supremum, or of the bound $D_i<(\pi^2/2)\,I_i$; Shmalo's manuscript
+still states the question as open (details in the repository).
+On 29 November 2026 (08:11--08:25~UTC) Claude Code again listed Shmalo's public
+repositories and the commits, issues and branches of the four cited here (all
+unchanged; the question is still open at commit \texttt{d32eef7f}), searched the arXiv
+(listings up to 26 November, the latest announced), the OpenAlex and Semantic Scholar
+lists of works citing Han, O'Donnell--Wright--Zhou, O'Donnell--Tan,
+Chakraborty--Kulkarni--Lokam--Saurabh and Gonz\'alez--MacManus--Pereyra (Semantic Scholar
+refused two requests before answering), GitHub, the records of several AI projects, the
+aiXiv problem page, Zenodo and DataCite. It found no statement of the bound
+$D_i<(\pi^2/2)\,I_i$ or of the value of the supremum; it found the earlier answer to
+Han's question by Zhang~\cite{zhang} mentioned in Section~\ref{sec:intro} (its proof was not checked here). This reports the coverage of the searches, not a guarantee that they
+were complete. The author is not a professional mathematician. The author has read this paper and, using a side-by-side table, compared its Lean statements with its theorems. No human
+mathematician has read the proofs or reviewed this paper. The correctness of
+Theorems~\ref{thm:upper} and~\ref{thm:sharp} rests on the Lean proofs and on the
+agreement of the Lean statements with the definitions of Section~\ref{sec:defs}; the
+written proofs are given for the reader. AI systems are not authors of this paper; the
+author takes full responsibility for its content.
+
+\medskip
+\noindent Thanks are due to Yitzchak Shmalo for the question and for the kernel, the
+path identities, the value of the integral and the construction on which this work
+rests, and to Xiao Han and to Mar\'ia Jos\'e Gonz\'alez, Paul MacManus and Mar\'ia
+Cristina Pereyra for the inductive approach.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{repo} H.~Dong, \emph{ai4math-results}, repository,
+\url{https://github.com/Horace-Maxwell/ai4math-results}, version~\repoversion{}
+(2026); archived at Zenodo under the concept DOI
+\url{https://doi.org/10.5281/zenodo.22970254}.
+\bibitem{p30} H.~Dong, A product inequality for Walsh coefficients and two conditional
+Fourier entropy--influence bounds, Paper~30 of~\cite{repo}, released in version~1.26.0
+(23 November 2026), directory \texttt{papers/fei-nonflat-spectra}.
+\bibitem{ckls} S.~Chakraborty, R.~Kulkarni, S.~V. Lokam and N.~Saurabh, Upper bounds on
+Fourier entropy, \emph{Theoret.\ Comput.\ Sci.} 654 (2016), 92--112,
+\url{https://doi.org/10.1016/j.tcs.2016.05.006}; also ECCC TR13-052 (2013).
+\bibitem{fk} E.~Friedgut and G.~Kalai, Every monotone graph property has a sharp
+threshold, \emph{Proc.\ Amer.\ Math.\ Soc.} 124 (1996), no.~10, 2993--3002,
+\url{https://doi.org/10.1090/S0002-9939-96-03732-X}.
+\bibitem{gmp} M.~J. Gonz\'alez, P.~MacManus and M.~C. Pereyra, Further evidence
+towards the Fourier entropy-influence conjecture, arXiv:2606.00246v2 (2026).
+\bibitem{han} X.~Han, A new bound for the Fourier-entropy-influence conjecture,
+\emph{Combinatorica} 45 (2025), no.~1, Paper No.~4,
+\url{https://doi.org/10.1007/s00493-024-00133-z}; arXiv:2312.08271v2 (numbering of
+results as in the arXiv version).
+\bibitem{hod} R.~Hod, Improved lower bounds for the Fourier entropy/influence
+conjecture via lexicographic functions, arXiv:1711.00762v1 (2017).
+\bibitem{mathlib}
+The mathlib Community, The Lean mathematical library, in \emph{Proc.\ 9th ACM
+SIGPLAN Int.\ Conf.\ Certified Programs and Proofs} (CPP '20), ACM, 2020,
+367--381, \url{https://doi.org/10.1145/3372885.3373824}.
+\bibitem{ot} R.~O'Donnell and L.-Y. Tan, A composition theorem for the Fourier
+entropy-influence conjecture, in \emph{Automata, Languages, and Programming} (ICALP
+2013, Part~I), Lecture Notes in Comput.\ Sci.\ 7965, Springer, 2013, 780--791,
+\url{https://doi.org/10.1007/978-3-642-39206-1_66}; arXiv:1304.1347v1.
+\bibitem{owz} R.~O'Donnell, J.~Wright and Y.~Zhou, The Fourier entropy--influence
+conjecture for certain classes of Boolean functions, in \emph{Automata, Languages and
+Programming} (ICALP 2011, Part~I), Lecture Notes in Comput.\ Sci.\ 6755, Springer,
+2011, 330--341, \url{https://doi.org/10.1007/978-3-642-22006-7_28}.
+\bibitem{shmq} Y.~Shmalo, Read-once formulas and a question of Han on the Fourier
+entropy-influence conjecture, preprint, repository
+\url{https://github.com/yspennstate/han-question-read-once-formulas}, file
+\texttt{paper/han\_question\_read\_once\_trees.tex} at commit \texttt{d32eef7f}
+(11 November 2026; the section on the entropy split was added in commit
+\texttt{3a876dc2}, 3 November 2026); also Zenodo,
+\url{https://doi.org/10.5281/zenodo.24140172} (11 November 2026). The question is in
+Remark~5.6 (line~436 of the file).
+\bibitem{shmg} Y.~Shmalo, Good coordinates in the Fourier entropy-influence conjecture,
+preprint, repository \url{https://github.com/yspennstate/fei-good-coordinates}, file
+\texttt{main.tex} at commit \texttt{89fd86d4} (17 November 2026).
+\bibitem{shmo} Y.~Shmalo, The one-coordinate step in the Fourier entropy-influence
+conjecture, preprint, repository
+\url{https://github.com/yspennstate/fourier-entropy-influence-one-coordinate}, file
+\texttt{main.tex} at commit \texttt{5fe16951} (19 November 2026).
+\bibitem{shmt} Y.~Shmalo, The Fourier entropy--influence constant of read-once formulas
+over two-input gates, preprint, repository
+\url{https://github.com/yspennstate/fei-read-once-two-input}, file
+\texttt{paper/main.tex} at commit \texttt{8d044caa} (23 November 2026); also Zenodo,
+\url{https://doi.org/10.5281/zenodo.24465313} (the Zenodo record links to the preceding
+commit \texttt{afcdeda6}, with the same paper).
+\bibitem{zhang} Y.~Zhang, A transitive read-once obstruction to Han's Fourier-overlap
+question, manuscript (AI-assisted, not refereed), repository
+\url{https://github.com/mxym/math}, file
+\nolinkurl{research/han-fourier-overlap-20261015/PAPER.md} at commit \texttt{c4e0d9e7}
+(15 October 2026).
+\end{thebibliography}}
+\end{document}

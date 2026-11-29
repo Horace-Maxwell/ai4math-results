@@ -1,0 +1,181 @@
+{
+ "module_count": 12,
+ "entrypoints": [
+  "Research.TaskV.FEIReadOnce.CheckSharp"
+ ],
+ "toolchain": "leanprover/lean4:v4.34.1",
+ "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+ "check_theorems": {
+  "Fei.ReadOnceDrop.check_upper": "propext, Classical.choice, Quot.sound",
+  "Fei.ReadOnceDrop.check_lower": "propext, Classical.choice, Quot.sound",
+  "Fei.ReadOnceDrop.exact_supremum": "propext, Classical.choice, Quot.sound"
+ },
+ "statement_files": [
+  {
+   "file": "lean/Research/TaskV/FEIReadOnce/Challenge.lean",
+   "frozen_utc": "2026-11-27T02:44:15Z",
+   "freeze_record": "FROZEN.json",
+   "frozen_sha256": "d842aa5bfd1a9041deeaab4864a9488ed61c05a0134543ea2ab25954c4cf7947",
+   "repository_sha256": "ddfbf9bd04a617c237bc3fb5f38cda769e3effbc09784cab208076658625ea5a",
+   "repository_identical_to_frozen": false,
+   "targets": [
+    "Fei.ReadOnceDrop.StrictUpper",
+    "Fei.ReadOnceDrop.SharpFromBelow"
+   ]
+  },
+  {
+   "file": "lean/Research/TaskV/FEIReadOnce/Semantics.lean",
+   "frozen_utc": "2026-11-27T02:44:15Z",
+   "freeze_record": "FROZEN.json",
+   "frozen_sha256": "33342a3b7214e7c1fcefed9b87dcb2dfcc9197818910fe0fb44fac0ee054a442",
+   "repository_sha256": "e2016e8d1286fe0874c2d98b13db36ed4404691edadedb8ee1d26f5c93ce3dd2",
+   "repository_identical_to_frozen": false,
+   "targets": [
+    "Fei.ReadOnceDrop.StrictUpper",
+    "Fei.ReadOnceDrop.SharpFromBelow"
+   ]
+  }
+ ],
+ "dependency": {
+  "module": "Research.TaskV.FEI.Challenge",
+  "path": "lean/Research/TaskV/FEI/Challenge.lean",
+  "sha256": "b277a582080a00a9292544f1c924e82fba110e4c68218d9b306ae5bdfb7753c6",
+  "note": "the frozen statement file of Paper 30, already in the repository since v1.26.0; Codex's files import it as Fei.Challenge, byte-identical (pins.json of both acceptances)"
+ },
+ "note": "Codex's package also had a root module ReadOnceDrop (ReadOnceDrop.lean), the earlier check module CheckStrictUpper and seven *Audit modules; they are not part of the repository. CheckSharp checks both frozen statements and exact_supremum.",
+ "files": [
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/BlockMass.lean",
+   "module": "Research.TaskV.FEIReadOnce.BlockMass",
+   "sha256": "9de6daeca324f9702fbe169618bad0ed57d667bfb8e8b8fed67389b406e5eb97",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/BlockMass.lean",
+   "codex_source_sha256": "4887d3734f8985a660118f4a43629fb6af4db93b74279fe897ea47564fedc4eb",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.GateInfluence"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/Challenge.lean",
+   "module": "Research.TaskV.FEIReadOnce.Challenge",
+   "sha256": "ddfbf9bd04a617c237bc3fb5f38cda769e3effbc09784cab208076658625ea5a",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/Challenge.lean",
+   "codex_source_sha256": "d842aa5bfd1a9041deeaab4864a9488ed61c05a0134543ea2ab25954c4cf7947",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEI.Challenge"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/CheckSharp.lean",
+   "module": "Research.TaskV.FEIReadOnce.CheckSharp",
+   "sha256": "0f8fa64e8ccaeb87f21c3ada70b07a0c80d1a534848e49129d3093b831a2742d",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/CheckSharp.lean",
+   "codex_source_sha256": "c1f444fffddcf7655cfa2664472752a003553cf34715ec5a56be1fb914ece10d",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.Realize"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/CutoffLimit.lean",
+   "module": "Research.TaskV.FEIReadOnce.CutoffLimit",
+   "sha256": "487b340e6acdea016f7921a5ef94b0bb29ad6bd874beddd0c244a46ee891d41a",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/CutoffLimit.lean",
+   "codex_source_sha256": "09e47e125c0d4190a055f80651aec8810182b8aff8ecbca7e30a61c0fdd51858",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.Staircase"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/GateInfluence.lean",
+   "module": "Research.TaskV.FEIReadOnce.GateInfluence",
+   "sha256": "aded0a983db73e03f47dc0abdf5cc0af82fb85f06406eb4dc04b143e733a4ac3",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/GateInfluence.lean",
+   "codex_source_sha256": "bc0173f18b789b7863b4c0a6c184588aea173b0e4623cacc75e4f3e245c45ab2",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.WalshPair"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/KernelShape.lean",
+   "module": "Research.TaskV.FEIReadOnce.KernelShape",
+   "sha256": "09a760b10a218fee2e473e70c51a35ed2e9378cf78d8fa790ddfb14745c276e5",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/KernelShape.lean",
+   "codex_source_sha256": "1b2440e440b2a5986d58af683a035e14a115d30a4879b8f1d450875eea65184e",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.WalshPair"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/LowerApproximation.lean",
+   "module": "Research.TaskV.FEIReadOnce.LowerApproximation",
+   "sha256": "c6d7e9fc9611e709bab92ab6d33fb5cf4f5de5f9011b7fc9791cc12354c36ab4",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/LowerApproximation.lean",
+   "codex_source_sha256": "0118cd6900ac8f2c9d8ea05c5df876a67980f0eb7db424342be38bdae710c13e",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.CutoffLimit"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/PathDrop.lean",
+   "module": "Research.TaskV.FEIReadOnce.PathDrop",
+   "sha256": "7467b85edbcfc972255654e6a7a6c4aaf7b8ed0531657dbde66b0c43999ea565",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/PathDrop.lean",
+   "codex_source_sha256": "f3442f299991b3a577c267a938bf2c917bd5e065757c9e57e9f5a5f8c28ae394",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.BlockMass"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/Realize.lean",
+   "module": "Research.TaskV.FEIReadOnce.Realize",
+   "sha256": "16fae6a3542f6dc59b0bf0182cff2e8acd0cd2435279c52c2f16c544ba6d95de",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/Realize.lean",
+   "codex_source_sha256": "09969fcd180da990b9112e596869b633db11e268a9ed1847a01778ac27aec2ef",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.LowerApproximation"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/Semantics.lean",
+   "module": "Research.TaskV.FEIReadOnce.Semantics",
+   "sha256": "e2016e8d1286fe0874c2d98b13db36ed4404691edadedb8ee1d26f5c93ce3dd2",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/Semantics.lean",
+   "codex_source_sha256": "33342a3b7214e7c1fcefed9b87dcb2dfcc9197818910fe0fb44fac0ee054a442",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.Challenge"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/Staircase.lean",
+   "module": "Research.TaskV.FEIReadOnce.Staircase",
+   "sha256": "eff2f78340ceaf6ee6db7be52ca68234d2f892f186f12ff88612a0d8a4bff041",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/Staircase.lean",
+   "codex_source_sha256": "3902d4bc2af9333047fd727ed505a7c318974fbb7c39d2a556fc678b19133a64",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.KernelShape",
+    "Research.TaskV.FEIReadOnce.PathDrop"
+   ]
+  },
+  {
+   "path": "lean/Research/TaskV/FEIReadOnce/WalshPair.lean",
+   "module": "Research.TaskV.FEIReadOnce.WalshPair",
+   "sha256": "79568b2a149b3652b0f5acf9a8c7da84364aa70252a0d3ca70e4c959eb03d245",
+   "codex_source": "work/codex-r3/phase29/scout-v/attempts/fei/read-once-drop/formal/ReadOnceDrop/WalshPair.lean",
+   "codex_source_sha256": "8cf5c01171da1638fd0bdf977c3dd0d6f006fd065a87b565949452a58596041a",
+   "differs_from_codex_source_only_in_import_lines": true,
+   "imports": [
+    "Research.TaskV.FEIReadOnce.Challenge"
+   ]
+  }
+ ]
+}
